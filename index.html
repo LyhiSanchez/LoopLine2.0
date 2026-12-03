@@ -37,9 +37,9 @@
                         }
                     },
                     boxShadow: {
-                        'pop': '0 6px 0 0 #2D2A32',
-                        'pop-sm': '0 4px 0 0 #2D2A32',
-                        'pop-lg': '0 10px 0 0 #2D2A32',
+                        'pop': '0 10px 28px -8px rgba(45, 42, 50, 0.14)',
+                        'pop-sm': '0 6px 18px -6px rgba(45, 42, 50, 0.14)',
+                        'pop-lg': '0 18px 40px -10px rgba(45, 42, 50, 0.18)',
                         'soft': '0 12px 32px -8px rgba(45, 42, 50, 0.08)',
                     }
                 }
@@ -52,23 +52,45 @@
             background-color: #FAF8F5;
             color: #2D2A32;
             overflow-x: hidden;
+            position: relative;
         }
 
-        /* Subtle polka dot playful background pattern */
-        .bg-polka {
-            background-image: radial-gradient(#E5E0D8 1.5px, transparent 1.5px);
+        /* Lightweight zero-blur pastel ambient mesh behind the page so every glass element glows & refracts color */
+        .ambient-pastel-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background:
+                radial-gradient(620px circle at 10% 12%, rgba(255, 214, 224, 0.72), transparent 62%),
+                radial-gradient(580px circle at 88% 16%, rgba(214, 239, 255, 0.75), transparent 60%),
+                radial-gradient(520px circle at 50% 48%, rgba(255, 244, 189, 0.58), transparent 62%),
+                radial-gradient(600px circle at 14% 80%, rgba(232, 215, 255, 0.65), transparent 62%),
+                radial-gradient(560px circle at 86% 84%, rgba(216, 248, 225, 0.68), transparent 60%),
+                #FAF8F5;
+        }
+
+        /* Subtle polka dot playful pattern over the ambient mesh */
+        .bg-polka::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image: radial-gradient(rgba(45, 42, 50, 0.08) 1.4px, transparent 1.4px);
             background-size: 24px 24px;
         }
 
-        /* ==========================================
-           60FPS PASTEL LIQUID GLASS (OPTICAL REFRACTION)
-           ========================================== */
+        /* =========================================================
+           UNIFIED 60FPS PASTEL LIQUID GLASS SYSTEM
+           ========================================================= */
+
+        /* 1. True GPU-Refracting Liquid Glass (Navbar, Modals, Overlays) */
         .liquid-glass-nav {
             position: relative;
             isolation: isolate;
             transform: translateZ(0);
             will-change: transform;
-            /* Translucent pastel-tinted crystal so scrolling content visibly bends behind it */
             background: linear-gradient(
                 135deg,
                 rgba(255, 255, 255, 0.44) 0%,
@@ -76,21 +98,17 @@
                 rgba(214, 239, 255, 0.24) 68%,
                 rgba(255, 244, 189, 0.26) 100%
             );
-            /* Cross-browser glass fallback (Safari / Firefox) */
             -webkit-backdrop-filter: blur(14px) saturate(185%) brightness(1.04);
             backdrop-filter: blur(14px) saturate(185%) brightness(1.04);
-            /* Crisp glass rim + Neo-Pastel slate accent */
-            border: 1.5px solid rgba(45, 42, 50, 0.22);
+            border: 1.5px solid rgba(45, 42, 50, 0.16);
             box-shadow:
-                0 10px 30px -8px rgba(45, 42, 50, 0.16),
-                0 3px 0 0 rgba(45, 42, 50, 0.14),
-                inset 0 2px 1px 0 rgba(255, 255, 255, 0.88),
-                inset 0 -2px 4px 0 rgba(255, 158, 187, 0.24),
-                inset 2px 0 5px 0 rgba(214, 239, 255, 0.45),
-                inset -2px 0 5px 0 rgba(232, 215, 255, 0.45);
+                0 12px 32px -10px rgba(45, 42, 50, 0.18),
+                inset 0 2px 1px 0 rgba(255, 255, 255, 0.92),
+                inset 0 -2px 5px 0 rgba(255, 158, 187, 0.25),
+                inset 2px 0 6px 0 rgba(214, 239, 255, 0.48),
+                inset -2px 0 6px 0 rgba(232, 215, 255, 0.48);
         }
 
-        /* Real-time GPU SVG displacement refraction (applied on Chromium engines for locked 60fps) */
         .liquid-glass-nav.has-refraction {
             background: linear-gradient(
                 135deg,
@@ -103,7 +121,6 @@
             backdrop-filter: url(#liquid-glass-nav-filter) saturate(175%) brightness(1.03);
         }
 
-        /* Specular caustic sheen & pointer-reactive liquid highlight */
         .liquid-glass-nav::before {
             content: "";
             position: absolute;
@@ -114,21 +131,21 @@
             background:
                 radial-gradient(
                     220px circle at var(--glass-x, 50%) var(--glass-y, 0%),
-                    rgba(255, 255, 255, 0.58),
+                    rgba(255, 255, 255, 0.62),
                     rgba(255, 214, 224, 0.16) 42%,
                     transparent 72%
                 ),
                 linear-gradient(
                     180deg,
-                    rgba(255, 255, 255, 0.52) 0%,
+                    rgba(255, 255, 255, 0.56) 0%,
                     rgba(255, 255, 255, 0.08) 38%,
                     rgba(255, 255, 255, 0) 65%
                 );
-            opacity: 0.95;
         }
 
-        /* Subtle pastel prismatic edge ring */
-        .liquid-glass-nav::after {
+        .liquid-glass-nav::after,
+        .card-pastel::after,
+        .liquid-glass-panel::after {
             content: "";
             position: absolute;
             inset: 0;
@@ -137,40 +154,42 @@
             pointer-events: none;
             z-index: 0;
             background: linear-gradient(
-                120deg,
+                125deg,
                 rgba(255, 255, 255, 0.95) 0%,
-                rgba(255, 214, 224, 0.75) 28%,
-                rgba(214, 239, 255, 0.75) 55%,
-                rgba(255, 244, 189, 0.8) 78%,
-                rgba(255, 255, 255, 0.9) 100%
+                rgba(255, 214, 224, 0.72) 28%,
+                rgba(214, 239, 255, 0.72) 55%,
+                rgba(255, 244, 189, 0.78) 78%,
+                rgba(255, 255, 255, 0.92) 100%
             );
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
         }
 
-        .liquid-glass-nav > * {
+        .liquid-glass-nav > *,
+        .card-pastel > *,
+        .liquid-glass-panel > * {
             position: relative;
             z-index: 1;
         }
 
-        /* Mobile dropdown matching liquid glass */
+        /* 2. Floating Liquid Glass Panels (Mobile Menu, Cart Drawer, Checkout Modal, Toasts) */
         .liquid-glass-panel {
             position: relative;
             isolation: isolate;
             transform: translateZ(0);
             background: linear-gradient(
                 150deg,
-                rgba(255, 255, 255, 0.52) 0%,
-                rgba(255, 214, 224, 0.24) 50%,
-                rgba(214, 239, 255, 0.26) 100%
+                rgba(255, 255, 255, 0.56) 0%,
+                rgba(255, 214, 224, 0.24) 48%,
+                rgba(214, 239, 255, 0.28) 100%
             );
-            -webkit-backdrop-filter: blur(18px) saturate(185%) brightness(1.04);
-            backdrop-filter: blur(18px) saturate(185%) brightness(1.04);
-            border: 1.5px solid rgba(45, 42, 50, 0.22);
+            -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.04);
+            backdrop-filter: blur(16px) saturate(185%) brightness(1.04);
+            border: 1.5px solid rgba(45, 42, 50, 0.16);
             box-shadow:
-                0 16px 36px -10px rgba(45, 42, 50, 0.2),
-                inset 0 2px 1px rgba(255, 255, 255, 0.85),
+                0 18px 42px -12px rgba(45, 42, 50, 0.22),
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.92),
                 inset 0 -2px 6px rgba(232, 215, 255, 0.35);
         }
 
@@ -179,14 +198,162 @@
             backdrop-filter: url(#liquid-glass-panel-filter) saturate(175%) brightness(1.03);
         }
 
-        /* Glass nav links stay crisp over any scrolling color */
+        /* 3. Liquid Glass Cards (Replaces opaque card-pastel across the whole site at 60fps) */
+        .card-pastel {
+            position: relative;
+            isolation: isolate;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.62) 0%,
+                rgba(255, 255, 255, 0.36) 55%,
+                rgba(250, 248, 245, 0.48) 100%
+            );
+            -webkit-backdrop-filter: blur(12px) saturate(165%);
+            backdrop-filter: blur(12px) saturate(165%);
+            border: 1.5px solid rgba(45, 42, 50, 0.14);
+            box-shadow:
+                0 12px 30px -10px rgba(45, 42, 50, 0.13),
+                inset 0 2px 1px rgba(255, 255, 255, 0.92),
+                inset 0 -2px 5px rgba(255, 214, 224, 0.20);
+        }
+
+        /* Pastel-tinted liquid glass surface variants */
+        .glass-tint-hero {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 214, 224, 0.44) 0%,
+                rgba(255, 255, 255, 0.46) 50%,
+                rgba(214, 239, 255, 0.48) 100%
+            ) !important;
+        }
+        .glass-tint-mystery {
+            background: linear-gradient(
+                125deg,
+                rgba(232, 215, 255, 0.52) 0%,
+                rgba(255, 214, 224, 0.46) 50%,
+                rgba(255, 244, 189, 0.52) 100%
+            ) !important;
+        }
+        .glass-tint-lavender {
+            background: linear-gradient(
+                135deg,
+                rgba(232, 215, 255, 0.46) 0%,
+                rgba(255, 255, 255, 0.48) 100%
+            ) !important;
+        }
+
+        /* 4. Small Liquid Glass Surfaces (Stat tiles, badges, inner frames, inputs, swatches) */
+        .glass-chip {
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.72) 0%,
+                rgba(255, 255, 255, 0.42) 100%
+            );
+            -webkit-backdrop-filter: blur(10px) saturate(160%);
+            backdrop-filter: blur(10px) saturate(160%);
+            border: 1.5px solid rgba(45, 42, 50, 0.15);
+            box-shadow:
+                0 6px 16px -6px rgba(45, 42, 50, 0.12),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+                inset 0 -1px 3px rgba(45, 42, 50, 0.05);
+        }
+
+        .glass-stage {
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.52) 0%,
+                rgba(255, 214, 224, 0.24) 52%,
+                rgba(214, 239, 255, 0.28) 100%
+            );
+            border: 1.5px solid rgba(45, 42, 50, 0.14);
+            box-shadow:
+                inset 0 2px 6px rgba(255, 255, 255, 0.85),
+                inset 0 -4px 12px rgba(214, 239, 255, 0.35);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.58);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(45, 42, 50, 0.18);
+            box-shadow:
+                inset 0 2px 4px rgba(45, 42, 50, 0.06),
+                0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+        /* 5. Tactile Liquid Glass Buttons (Replaces btn-pop with glossy dome glass) */
+        .btn-pop {
+            position: relative;
+            overflow: hidden;
+            -webkit-backdrop-filter: blur(10px) saturate(175%);
+            backdrop-filter: blur(10px) saturate(175%);
+            border: 1.5px solid rgba(45, 42, 50, 0.20);
+            box-shadow:
+                0 8px 20px -6px rgba(45, 42, 50, 0.18),
+                0 2px 0 0 rgba(45, 42, 50, 0.14),
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.88),
+                inset 0 -2px 4px rgba(45, 42, 50, 0.08);
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, filter 0.16s ease;
+        }
+        .btn-pop::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 46% 0;
+            border-radius: inherit;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.05) 100%);
+            pointer-events: none;
+        }
+        .btn-pop:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 12px 24px -6px rgba(45, 42, 50, 0.22),
+                0 3px 0 0 rgba(45, 42, 50, 0.16),
+                inset 0 2px 2px rgba(255, 255, 255, 0.95),
+                inset 0 -2px 4px rgba(45, 42, 50, 0.08);
+            filter: brightness(1.03);
+        }
+        .btn-pop:active {
+            transform: translateY(1px) scale(0.985);
+            box-shadow:
+                0 4px 10px -4px rgba(45, 42, 50, 0.16),
+                inset 0 1px 2px rgba(255, 255, 255, 0.75);
+        }
+
+        /* Glass Nav Links */
         .nav-glass-link {
             text-shadow: 0 1px 8px rgba(250, 248, 245, 0.85);
             transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
         }
         .nav-glass-link:hover {
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+            box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
             transform: translateY(-1px);
+        }
+
+        /* Announcement Glass Strip */
+        .glass-announcement {
+            background: linear-gradient(
+                90deg,
+                rgba(255, 244, 189, 0.72) 0%,
+                rgba(255, 214, 224, 0.58) 50%,
+                rgba(214, 239, 255, 0.68) 100%
+            );
+            -webkit-backdrop-filter: blur(10px) saturate(170%);
+            backdrop-filter: blur(10px) saturate(170%);
+            border-bottom: 1.5px solid rgba(45, 42, 50, 0.14);
+            box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        /* Glass Footer */
+        .glass-footer {
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.58) 0%,
+                rgba(250, 248, 245, 0.78) 100%
+            );
+            -webkit-backdrop-filter: blur(14px) saturate(165%);
+            backdrop-filter: blur(14px) saturate(165%);
+            border-top: 1.5px solid rgba(45, 42, 50, 0.14);
+            box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.9);
         }
 
         /* Custom playful animations */
@@ -225,27 +392,6 @@
             animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
-        /* Neo-pastel button press effect */
-        .btn-pop {
-            border: 2px solid #2D2A32;
-            box-shadow: 0 4px 0 0 #2D2A32;
-            transition: all 0.15s ease;
-        }
-        .btn-pop:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 0 0 #2D2A32;
-        }
-        .btn-pop:active {
-            transform: translateY(2px);
-            box-shadow: 0 1px 0 0 #2D2A32;
-        }
-
-        /* Card border style */
-        .card-pastel {
-            border: 2px solid #2D2A32;
-            box-shadow: 0 6px 0 0 #2D2A32;
-        }
-
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 10px;
@@ -254,57 +400,60 @@
             background: #FAF8F5;
         }
         ::-webkit-scrollbar-thumb {
-            background: #FFD6E0;
+            background: linear-gradient(180deg, #FFD6E0, #D6EFFF);
             border-radius: 9999px;
-            border: 2px solid #2D2A32;
+            border: 2px solid rgba(45, 42, 50, 0.35);
         }
     </style>
 </head>
 <body class="bg-polka selection:bg-pastel-pink selection:text-pastel-slate">
 
-    <!-- Hidden GPU SVG Refraction Filters for Liquid Glass -->
+    <!-- Ambient Pastel Mesh Backdrop (Zero-Blur Radial Gradients for 60fps) -->
+    <div class="ambient-pastel-bg" aria-hidden="true"></div>
+
+    <!-- Hidden GPU SVG Optical Refraction Filters -->
     <svg class="fixed w-0 h-0 pointer-events-none" aria-hidden="true">
         <defs>
-            <!-- Pill Navbar Convex Lens Refraction Filter -->
+            <!-- Pill Navbar Convex Lens Refraction -->
             <filter id="liquid-glass-nav-filter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
                 <feImage id="liquid-glass-nav-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap" />
                 <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="28" xChannelSelector="R" yChannelSelector="G" result="refracted" />
                 <feGaussianBlur in="refracted" stdDeviation="1.6" />
             </filter>
 
-            <!-- Mobile Dropdown Panel Refraction Filter -->
+            <!-- Floating Panel Refraction (Mobile Menu, Checkout Modal, Drawer, Toasts) -->
             <filter id="liquid-glass-panel-filter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
                 <feImage id="liquid-glass-panel-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap" />
                 <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="22" xChannelSelector="R" yChannelSelector="G" result="refracted" />
-                <feGaussianBlur in="refracted" stdDeviation="2.2" />
+                <feGaussianBlur in="refracted" stdDeviation="2.4" />
             </filter>
         </defs>
     </svg>
 
-    <!-- Top Announcement Marquee Bar -->
-    <div class="bg-pastel-butter border-b-2 border-pastel-slate py-2 px-4 text-center text-xs sm:text-sm font-bold tracking-wide flex items-center justify-center gap-2">
-        <span class="inline-block px-2 py-0.5 bg-pastel-pink rounded-full border border-pastel-slate text-[11px]">NEW 2.0</span>
+    <!-- Top Liquid Glass Announcement Bar -->
+    <div class="glass-announcement py-2 px-4 text-center text-xs sm:text-sm font-bold tracking-wide flex items-center justify-center gap-2">
+        <span class="glass-chip inline-block px-2.5 py-0.5 bg-pastel-pink/75 rounded-full text-[11px]">NEW 2.0</span>
         <span>✨ Free Mini Mystery Sticker on orders above Rp 50.000! Handmade with love ✨</span>
     </div>
 
-    <!-- Sticky Liquid Glass Navbar -->
+    <!-- Sticky Liquid Glass Navbar (Optical Scroll Refraction) -->
     <header class="sticky top-3 z-40 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mt-2">
         <nav id="main-liquid-nav" class="liquid-glass-nav rounded-full px-4 sm:px-6 py-3 flex items-center justify-between">
             <!-- Brand Logo -->
             <a href="#" class="flex items-center gap-2.5 group">
-                <div class="w-10 h-10 rounded-full bg-pastel-pink/90 border-2 border-pastel-slate flex items-center justify-center shadow-sm group-hover:rotate-12 transition-transform">
+                <div class="glass-chip w-10 h-10 rounded-full !bg-pastel-pink/75 flex items-center justify-center group-hover:rotate-12 transition-transform">
                     <i class="ph-fill ph-sparkle text-xl text-pastel-slate"></i>
                 </div>
                 <div>
                     <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-pastel-slate drop-shadow-[0_1px_6px_rgba(250,248,245,0.9)]">LoopLine</span>
-                    <span class="inline-block bg-pastel-blue/90 text-pastel-slate text-xs font-extrabold px-2 py-0.5 rounded-full border border-pastel-slate ml-0.5">2.0</span>
+                    <span class="glass-chip inline-block !bg-pastel-blue/75 text-pastel-slate text-xs font-extrabold px-2 py-0.5 rounded-full ml-0.5">2.0</span>
                 </div>
             </a>
 
             <!-- Desktop Nav Links -->
             <div class="hidden md:flex items-center gap-1 lg:gap-2 font-semibold text-sm">
                 <a href="#home" class="nav-glass-link px-3.5 py-2 rounded-full hover:bg-pastel-pink/55">Home</a>
-                <a href="#studio" class="nav-glass-link px-3.5 py-2 rounded-full bg-pastel-butter/65 border border-pastel-slate/20 hover:bg-pastel-butter/90 flex items-center gap-1.5">
+                <a href="#studio" class="nav-glass-link px-3.5 py-2 rounded-full bg-pastel-butter/65 border border-white/70 hover:bg-pastel-butter/90 flex items-center gap-1.5">
                     <i class="ph-fill ph-magic-wand text-amber-600"></i> Custom Studio
                 </a>
                 <a href="#mystery" class="nav-glass-link px-3.5 py-2 rounded-full hover:bg-pastel-lavender/65">Mystery Box</a>
@@ -314,14 +463,14 @@
 
             <!-- Right Actions: Cart & Mobile Menu -->
             <div class="flex items-center gap-2.5">
-                <button onclick="toggleCartDrawer(true)" class="btn-pop bg-pastel-pink/95 hover:bg-pastel-pinkDark px-4 py-2 rounded-full font-bold text-sm flex items-center gap-2 relative">
+                <button onclick="toggleCartDrawer(true)" class="btn-pop bg-pastel-pink/80 hover:bg-pastel-pinkDark/85 px-4 py-2 rounded-full font-bold text-sm flex items-center gap-2 relative">
                     <i class="ph-bold ph-shopping-bag text-lg"></i>
                     <span class="hidden sm:inline">My Bag</span>
-                    <span id="cart-badge" class="bg-white text-pastel-slate border-2 border-pastel-slate text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+                    <span id="cart-badge" class="bg-white/90 text-pastel-slate border border-pastel-slate/30 text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center shadow-xs">0</span>
                 </button>
 
                 <!-- Mobile Menu Button -->
-                <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-full bg-white/65 backdrop-blur-sm border-2 border-pastel-slate flex items-center justify-center">
+                <button onclick="toggleMobileMenu()" class="md:hidden glass-chip w-10 h-10 rounded-full flex items-center justify-center">
                     <i id="mobile-menu-icon" class="ph-bold ph-list text-xl"></i>
                 </button>
             </div>
@@ -347,14 +496,14 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <!-- Hero Left Text -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pastel-lavender border-2 border-pastel-slate shadow-pop-sm text-xs sm:text-sm font-bold">
+                    <div class="glass-chip inline-flex items-center gap-2 px-4 py-1.5 rounded-full !bg-pastel-lavender/70 text-xs sm:text-sm font-bold">
                         <span class="w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping"></span>
                         <span>Handmade Phone Straps & Keychain Studio</span>
                     </div>
 
                     <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-bold leading-[1.08] tracking-tight text-pastel-slate">
-                        Create Your <span class="inline-block bg-pastel-pink px-4 py-1 rounded-3xl border-2 border-pastel-slate shadow-pop-sm -rotate-1">Charm,</span><br>
-                        Loop Your <span class="inline-block bg-pastel-blue px-4 py-1 rounded-3xl border-2 border-pastel-slate shadow-pop-sm rotate-1 mt-2">Vibe ✨</span>
+                        Create Your <span class="glass-chip inline-block !bg-pastel-pink/75 px-4 py-1 rounded-3xl -rotate-1">Charm,</span><br>
+                        Loop Your <span class="glass-chip inline-block !bg-pastel-blue/75 px-4 py-1 rounded-3xl rotate-1 mt-2">Vibe ✨</span>
                     </h1>
 
                     <p class="text-base sm:text-lg text-pastel-muted max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
@@ -362,46 +511,46 @@
                     </p>
 
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#studio" class="btn-pop bg-pastel-pink hover:bg-pastel-pinkDark text-pastel-slate font-display font-bold text-lg px-7 py-4 rounded-full flex items-center gap-2.5">
+                        <a href="#studio" class="btn-pop bg-pastel-pink/80 hover:bg-pastel-pinkDark/85 text-pastel-slate font-display font-bold text-lg px-7 py-4 rounded-full flex items-center gap-2.5">
                             <i class="ph-fill ph-sparkle text-xl"></i>
                             Start Customizing
                         </a>
-                        <a href="#mystery" class="btn-pop bg-pastel-butter hover:bg-pastel-butterDark text-pastel-slate font-display font-bold text-lg px-6 py-4 rounded-full flex items-center gap-2">
+                        <a href="#mystery" class="btn-pop bg-pastel-butter/85 hover:bg-pastel-butterDark/85 text-pastel-slate font-display font-bold text-lg px-6 py-4 rounded-full flex items-center gap-2">
                             <i class="ph-fill ph-gift text-xl"></i>
                             Unbox Mystery
                         </a>
                     </div>
 
-                    <!-- Trust Pill Stats -->
+                    <!-- Glass Trust Pill Stats -->
                     <div class="pt-4 grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0">
-                        <div class="bg-white/90 border-2 border-pastel-slate rounded-2xl p-3 text-center shadow-sm">
+                        <div class="glass-chip rounded-2xl p-3 text-center">
                             <div class="font-display text-xl font-bold text-pink-500">8 Colors</div>
                             <div class="text-xs font-semibold text-pastel-muted">Braided Tali</div>
                         </div>
-                        <div class="bg-white/90 border-2 border-pastel-slate rounded-2xl p-3 text-center shadow-sm">
+                        <div class="glass-chip rounded-2xl p-3 text-center">
                             <div class="font-display text-xl font-bold text-sky-500">8+ Charms</div>
                             <div class="text-xs font-semibold text-pastel-muted">Mix & Match</div>
                         </div>
-                        <div class="bg-white/90 border-2 border-pastel-slate rounded-2xl p-3 text-center shadow-sm">
+                        <div class="glass-chip rounded-2xl p-3 text-center">
                             <div class="font-display text-xl font-bold text-amber-500">100% Cute</div>
                             <div class="text-xs font-semibold text-pastel-muted">Handmade</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Hero Right Interactive Floating Card -->
+                <!-- Hero Right Interactive Liquid Glass Card -->
                 <div class="lg:col-span-5 relative">
-                    <div class="card-pastel bg-gradient-to-br from-pastel-pink via-pastel-bone to-pastel-blue rounded-[32px] p-6 sm:p-8 relative overflow-hidden">
-                        <!-- Floating decorative badges -->
-                        <div class="absolute top-4 right-4 bg-pastel-butter border-2 border-pastel-slate rounded-full px-3 py-1 text-xs font-extrabold shadow-pop-sm rotate-6 z-10">
+                    <div class="card-pastel glass-tint-hero rounded-[32px] p-6 sm:p-8 relative overflow-hidden">
+                        <!-- Floating glass badges -->
+                        <div class="glass-chip absolute top-4 right-4 !bg-pastel-butter/85 rounded-full px-3.5 py-1 text-xs font-extrabold rotate-6 z-20">
                             Rp 25k Base!
                         </div>
-                        <div class="absolute bottom-5 left-5 bg-pastel-mint border-2 border-pastel-slate rounded-full px-3.5 py-1.5 text-xs font-extrabold shadow-pop-sm -rotate-3 z-10 flex items-center gap-1">
+                        <div class="glass-chip absolute bottom-5 left-5 !bg-pastel-mint/85 rounded-full px-3.5 py-1.5 text-xs font-extrabold -rotate-3 z-20 flex items-center gap-1">
                             <i class="ph-fill ph-heart text-pink-500"></i> Best Seller Combo
                         </div>
 
                         <!-- Hero Showcase Visual -->
-                        <div class="bg-white border-2 border-pastel-slate rounded-3xl p-6 flex flex-col items-center justify-center min-h-[360px] relative">
+                        <div class="glass-chip rounded-3xl p-6 flex flex-col items-center justify-center min-h-[360px] relative">
                             <!-- Repo Image / SVG Hybrid Preview -->
                             <div class="relative w-full h-64 flex items-center justify-center">
                                 <img src="canva pink.png" alt="LoopLine Hero Showcase" 
@@ -417,7 +566,6 @@
                                         <!-- Braided Pastel Loop Cord -->
                                         <path d="M126 50 C 90 100, 85 185, 130 205 C 175 185, 170 100, 134 50" fill="none" stroke="#2D2A32" stroke-width="18" stroke-linecap="round"/>
                                         <path d="M126 50 C 90 100, 85 185, 130 205 C 175 185, 170 100, 134 50" fill="none" stroke="#FF9EBB" stroke-width="12" stroke-dasharray="10 6" stroke-linecap="round"/>
-                                        <!-- Hanging Cute Charms -->
                                         <!-- Ribbon Charm -->
                                         <g transform="translate(88, 105) rotate(-12)">
                                             <path d="M0 0 C -18 -14, -22 12, 0 4 C 22 12, 18 -14, 0 0 Z" fill="#FFD6E0" stroke="#2D2A32" stroke-width="3"/>
@@ -452,7 +600,7 @@
         <!-- 2. INTERACTIVE "CREATE YOUR CHARM" STUDIO -->
         <section id="studio" class="scroll-mt-24">
             <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pastel-butter border-2 border-pastel-slate text-xs font-extrabold uppercase">
+                <div class="glass-chip inline-flex items-center gap-2 px-3.5 py-1 rounded-full !bg-pastel-butter/75 text-xs font-extrabold uppercase">
                     <i class="ph-fill ph-sliders-horizontal"></i> Interactive Customizer
                 </div>
                 <h2 class="font-display text-3xl sm:text-5xl font-bold">Build Your Dream Strap 🎀</h2>
@@ -465,29 +613,29 @@
                 
                 <!-- LEFT: Live Interactive Strap Preview Canvas (5 Cols) -->
                 <div class="lg:col-span-5 lg:sticky lg:top-24">
-                    <div class="card-pastel bg-white rounded-[32px] p-6 relative overflow-hidden">
+                    <div class="card-pastel rounded-[32px] p-6 relative overflow-hidden">
                         <!-- Studio Header Bar -->
-                        <div class="flex items-center justify-between border-b-2 border-pastel-slate/10 pb-4 mb-4">
+                        <div class="flex items-center justify-between border-b border-pastel-slate/10 pb-4 mb-4">
                             <div>
                                 <span class="text-xs font-bold text-pastel-muted uppercase tracking-wider">Live Studio Preview</span>
                                 <h3 id="preview-strap-title" class="font-display text-xl font-bold text-pastel-slate">Baby Pink Strap</h3>
                             </div>
                             <div class="flex items-center gap-2">
-                                <button onclick="randomizeCustomCharm()" title="Randomize Vibe" class="btn-pop bg-pastel-butter px-3 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1">
+                                <button onclick="randomizeCustomCharm()" title="Randomize Vibe" class="btn-pop bg-pastel-butter/85 px-3 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1">
                                     <i class="ph-bold ph-dice-five text-base"></i> Randomize
                                 </button>
-                                <button onclick="resetCustomCharm()" title="Clear Charms" class="w-8 h-8 rounded-full border-2 border-pastel-slate bg-pastel-bone hover:bg-red-100 flex items-center justify-center transition-colors">
+                                <button onclick="resetCustomCharm()" title="Clear Charms" class="glass-chip w-8 h-8 rounded-full hover:!bg-red-100/80 flex items-center justify-center transition-colors">
                                     <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
                                 </button>
                             </div>
                         </div>
 
                         <!-- Interactive Visual Stage -->
-                        <div id="customizer-stage" class="relative bg-gradient-to-b from-pastel-bone via-pastel-pink/25 to-pastel-blue/25 border-2 border-pastel-slate rounded-3xl h-[430px] flex flex-col items-center justify-center overflow-hidden select-none">
+                        <div id="customizer-stage" class="glass-stage relative rounded-3xl h-[430px] flex flex-col items-center justify-center overflow-hidden select-none">
                             
-                            <!-- Toggle Repo Image vs Illustrated Mode -->
-                            <div class="absolute top-3 left-3 z-20 flex items-center gap-1.5 bg-white/90 backdrop-blur px-3 py-1 rounded-full border border-pastel-slate text-[11px] font-bold">
-                                <span class="w-2.5 h-2.5 rounded-full" id="strap-color-dot" style="background-color: #F8C8DC;"></span>
+                            <!-- Floating Glass HUD Pill -->
+                            <div class="glass-chip absolute top-3 left-3 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold">
+                                <span class="w-2.5 h-2.5 rounded-full border border-pastel-slate/30" id="strap-color-dot" style="background-color: #F8C8DC;"></span>
                                 <span id="slot-counter-pill">0 / 4 Charms Added</span>
                             </div>
 
@@ -529,34 +677,30 @@
                                 </svg>
 
                                 <!-- 4 Interactive Charm Hanging Slots Positioned Along the Loop -->
-                                <!-- Slot 1: Upper Left -->
                                 <div id="charm-slot-0" onclick="removeCharmAtSlot(0)" 
                                      class="charm-slot absolute left-[34px] top-[120px] w-20 h-20 flex items-center justify-center cursor-pointer group">
                                 </div>
 
-                                <!-- Slot 2: Upper Right -->
                                 <div id="charm-slot-1" onclick="removeCharmAtSlot(1)" 
                                      class="charm-slot absolute right-[34px] top-[120px] w-20 h-20 flex items-center justify-center cursor-pointer group">
                                 </div>
 
-                                <!-- Slot 3: Lower Left -->
                                 <div id="charm-slot-2" onclick="removeCharmAtSlot(2)" 
                                      class="charm-slot absolute left-[36px] top-[212px] w-20 h-20 flex items-center justify-center cursor-pointer group">
                                 </div>
 
-                                <!-- Slot 4: Bottom Center / Lower Right -->
                                 <div id="charm-slot-3" onclick="removeCharmAtSlot(3)" 
                                      class="charm-slot absolute right-[36px] top-[212px] w-20 h-20 flex items-center justify-center cursor-pointer group">
                                 </div>
                             </div>
 
-                            <p class="text-[11px] font-bold text-pastel-muted bg-white/80 px-3 py-1 rounded-full border border-pastel-slate/20 mb-2">
+                            <p class="glass-chip text-[11px] font-bold text-pastel-muted px-3 py-1 rounded-full mb-2">
                                 💡 Tip: Click any hanging charm on the strap to remove it!
                             </p>
                         </div>
 
                         <!-- Live Price & Add to Cart Footer -->
-                        <div class="mt-5 pt-4 border-t-2 border-pastel-slate/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="mt-5 pt-4 border-t border-pastel-slate/10 flex flex-col sm:flex-row items-center justify-between gap-4">
                             <div>
                                 <span class="text-xs font-bold text-pastel-muted block">Estimated Total</span>
                                 <div id="custom-total-price" class="font-display text-2xl sm:text-3xl font-bold text-pastel-slate">
@@ -567,7 +711,7 @@
                                 </span>
                             </div>
 
-                            <button onclick="addCustomStrapToCart()" class="w-full sm:w-auto btn-pop bg-pastel-mint hover:bg-emerald-200 text-pastel-slate font-display font-bold text-base px-6 py-3.5 rounded-2xl flex items-center justify-center gap-2">
+                            <button onclick="addCustomStrapToCart()" class="w-full sm:w-auto btn-pop bg-pastel-mint/85 hover:bg-emerald-200/90 text-pastel-slate font-display font-bold text-base px-6 py-3.5 rounded-2xl flex items-center justify-center gap-2">
                                 <i class="ph-bold ph-plus-circle text-xl"></i>
                                 Add Custom to Bag
                             </button>
@@ -579,16 +723,16 @@
                 <div class="lg:col-span-7 space-y-8">
                     
                     <!-- STEP 1: Choose Strap Color (Tali) -->
-                    <div class="card-pastel bg-white rounded-[32px] p-6 sm:p-8">
+                    <div class="card-pastel rounded-[32px] p-6 sm:p-8">
                         <div class="flex items-center justify-between mb-5">
                             <div class="flex items-center gap-3">
-                                <span class="w-9 h-9 rounded-2xl bg-pastel-pink border-2 border-pastel-slate font-display font-bold text-lg flex items-center justify-center shadow-pop-sm">1</span>
+                                <span class="glass-chip w-9 h-9 rounded-2xl !bg-pastel-pink/80 font-display font-bold text-lg flex items-center justify-center">1</span>
                                 <div>
                                     <h3 class="font-display text-xl sm:text-2xl font-bold">Choose Your Cord (Tali)</h3>
                                     <p class="text-xs sm:text-sm text-pastel-muted font-medium">8 signature braided cord colors from the LoopLine 2.0 collection</p>
                                 </div>
                             </div>
-                            <span class="text-xs font-extrabold bg-pastel-bone px-3 py-1 rounded-full border border-pastel-slate">Rp 25.000</span>
+                            <span class="glass-chip text-xs font-extrabold px-3 py-1 rounded-full">Rp 25.000</span>
                         </div>
 
                         <!-- 8 Strap Swatches Grid -->
@@ -598,10 +742,10 @@
                     </div>
 
                     <!-- STEP 2: Pick Your Charms (Charm 1 - Charm 8) -->
-                    <div class="card-pastel bg-white rounded-[32px] p-6 sm:p-8">
+                    <div class="card-pastel rounded-[32px] p-6 sm:p-8">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
                             <div class="flex items-center gap-3">
-                                <span class="w-9 h-9 rounded-2xl bg-pastel-blue border-2 border-pastel-slate font-display font-bold text-lg flex items-center justify-center shadow-pop-sm">2</span>
+                                <span class="glass-chip w-9 h-9 rounded-2xl !bg-pastel-blue/80 font-display font-bold text-lg flex items-center justify-center">2</span>
                                 <div>
                                     <h3 class="font-display text-xl sm:text-2xl font-bold">Pick Your Charms (Max 4)</h3>
                                     <p class="text-xs sm:text-sm text-pastel-muted font-medium">Tap a charm to clip it onto an open slot (+Rp 8.000 / charm)</p>
@@ -609,7 +753,7 @@
                             </div>
 
                             <!-- Selected Charm Pills Bar -->
-                            <div id="selected-charms-bar" class="flex items-center gap-1.5 bg-pastel-bone px-3 py-1.5 rounded-full border border-pastel-slate text-xs font-bold">
+                            <div id="selected-charms-bar" class="glass-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold">
                                 <span>Slots:</span>
                                 <span id="mini-slot-indicators" class="flex gap-1"></span>
                             </div>
@@ -622,9 +766,9 @@
                     </div>
 
                     <!-- STEP 3: Optional Custom Note / Tag -->
-                    <div class="card-pastel bg-pastel-lavender/40 rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="card-pastel glass-tint-lavender rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div class="flex items-center gap-3.5">
-                            <div class="w-12 h-12 rounded-2xl bg-white border-2 border-pastel-slate flex items-center justify-center text-2xl shadow-pop-sm shrink-0">
+                            <div class="glass-chip w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0">
                                 💌
                             </div>
                             <div>
@@ -633,7 +777,7 @@
                             </div>
                         </div>
                         <input id="custom-gift-note" type="text" maxlength="36" placeholder="e.g., For Mia ✨ Stay cute!" 
-                               class="w-full sm:w-64 px-4 py-2.5 rounded-2xl bg-white border-2 border-pastel-slate text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
+                               class="glass-input w-full sm:w-64 px-4 py-2.5 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
                     </div>
 
                 </div>
@@ -642,12 +786,12 @@
 
         <!-- 3. MYSTERY BOX GACHA SECTION (MISTERI.png) -->
         <section id="mystery" class="scroll-mt-24">
-            <div class="card-pastel bg-gradient-to-r from-pastel-lavender via-pastel-pink/60 to-pastel-butter rounded-[36px] p-6 sm:p-12 relative overflow-hidden">
+            <div class="card-pastel glass-tint-mystery rounded-[36px] p-6 sm:p-12 relative overflow-hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     
                     <!-- Mystery Left Copy -->
                     <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border-2 border-pastel-slate text-xs font-extrabold uppercase shadow-pop-sm">
+                        <div class="glass-chip inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase">
                             <i class="ph-fill ph-sparkle text-purple-500"></i> Blind Box Experience
                         </div>
                         <h2 class="font-display text-3xl sm:text-5xl font-bold text-pastel-slate leading-tight">
@@ -658,11 +802,11 @@
                         </p>
 
                         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                            <button onclick="shakeMysteryBox()" class="btn-pop bg-white hover:bg-pastel-butter text-pastel-slate font-display font-bold text-base px-6 py-3.5 rounded-full flex items-center gap-2">
+                            <button onclick="shakeMysteryBox()" class="btn-pop bg-white/75 hover:bg-pastel-butter/85 text-pastel-slate font-display font-bold text-base px-6 py-3.5 rounded-full flex items-center gap-2">
                                 <i class="ph-bold ph-magic-wand text-lg text-purple-600"></i>
                                 Shake & Peek a Surprise
                             </button>
-                            <button onclick="addMysteryBoxToCart()" class="btn-pop bg-pastel-pink hover:bg-pastel-pinkDark text-pastel-slate font-display font-bold text-base px-6 py-3.5 rounded-full flex items-center gap-2">
+                            <button onclick="addMysteryBoxToCart()" class="btn-pop bg-pastel-pink/80 hover:bg-pastel-pinkDark/85 text-pastel-slate font-display font-bold text-base px-6 py-3.5 rounded-full flex items-center gap-2">
                                 <i class="ph-bold ph-shopping-bag-open text-lg"></i>
                                 Buy Sealed Mystery Box — Rp 39.000
                             </button>
@@ -671,23 +815,22 @@
 
                     <!-- Mystery Right Interactive Gacha Box -->
                     <div class="lg:col-span-5 flex flex-col items-center justify-center">
-                        <div id="mystery-box-card" onclick="shakeMysteryBox()" class="card-pastel bg-white rounded-3xl p-6 w-full max-w-sm text-center cursor-pointer group hover:bg-pastel-bone transition-colors">
+                        <div id="mystery-box-card" onclick="shakeMysteryBox()" class="card-pastel rounded-3xl p-6 w-full max-w-sm text-center cursor-pointer group hover:-translate-y-1 transition-transform">
                             <div id="mystery-visual-container" class="h-52 flex flex-col items-center justify-center relative">
-                                <!-- Uses MISTERI.png if present, plus cute SVG blind box -->
                                 <img src="MISTERI.png" alt="Mystery Box" 
                                      onerror="this.style.display='none'; document.getElementById('mystery-svg-box').classList.remove('hidden');"
                                      class="max-h-44 object-contain group-hover:scale-105 transition-transform">
                                 
                                 <div id="mystery-svg-box" class="hidden flex flex-col items-center">
-                                    <div class="w-32 h-32 rounded-3xl bg-pastel-lavender border-2 border-pastel-slate shadow-pop flex items-center justify-center relative group-hover:rotate-3 transition-transform">
+                                    <div class="glass-chip w-32 h-32 rounded-3xl !bg-pastel-lavender/75 flex items-center justify-center relative group-hover:rotate-3 transition-transform">
                                         <span class="font-display text-5xl font-bold text-pastel-slate">?</span>
-                                        <span class="absolute -top-3 -right-3 bg-pastel-butter border-2 border-pastel-slate rounded-full px-2.5 py-0.5 text-[10px] font-extrabold">SSR 15%</span>
+                                        <span class="glass-chip absolute -top-3 -right-3 !bg-pastel-butter/90 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold">SSR 15%</span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Revealed Pull Result Area -->
-                            <div id="mystery-result-banner" class="mt-3 bg-pastel-bone border-2 border-pastel-slate rounded-2xl p-3">
+                            <div id="mystery-result-banner" class="glass-chip mt-3 rounded-2xl p-3">
                                 <p id="mystery-status-text" class="font-display font-bold text-sm text-pastel-slate">
                                     Tap the Mystery Box to roll a random combo! 🎲
                                 </p>
@@ -706,19 +849,19 @@
         <section id="collections" class="scroll-mt-24">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                 <div>
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pastel-blue border-2 border-pastel-slate text-xs font-extrabold uppercase mb-2">
+                    <div class="glass-chip inline-flex items-center gap-2 px-3.5 py-1 rounded-full !bg-pastel-blue/75 text-xs font-extrabold uppercase mb-2">
                         <i class="ph-fill ph-palette"></i> Curated Colorways
                     </div>
                     <h2 class="font-display text-3xl sm:text-4xl font-bold">Ready-to-Wear Editions 🌈</h2>
                 </div>
 
-                <!-- Colorway Filter Buttons -->
+                <!-- Colorway Glass Filter Buttons -->
                 <div class="flex flex-wrap gap-2" id="collection-filters">
-                    <button onclick="filterCollections('all')" data-filter="all" class="filter-btn btn-pop bg-pastel-slate text-white px-4 py-2 rounded-full text-xs font-extrabold">All Editions</button>
-                    <button onclick="filterCollections('pink')" data-filter="pink" class="filter-btn btn-pop bg-pastel-pink px-4 py-2 rounded-full text-xs font-extrabold">🌸 Pink Edition</button>
-                    <button onclick="filterCollections('blue')" data-filter="blue" class="filter-btn btn-pop bg-pastel-blue px-4 py-2 rounded-full text-xs font-extrabold">☁️ Blue Edition</button>
-                    <button onclick="filterCollections('yellow')" data-filter="yellow" class="filter-btn btn-pop bg-pastel-butter px-4 py-2 rounded-full text-xs font-extrabold">🍋 Butter Yellow</button>
-                    <button onclick="filterCollections('coklat')" data-filter="coklat" class="filter-btn btn-pop bg-[#E6D5C3] px-4 py-2 rounded-full text-xs font-extrabold">🧸 Coffee Brown</button>
+                    <button onclick="filterCollections('all')" data-filter="all" class="filter-btn btn-pop bg-pastel-slate/90 text-white px-4 py-2 rounded-full text-xs font-extrabold">All Editions</button>
+                    <button onclick="filterCollections('pink')" data-filter="pink" class="filter-btn btn-pop bg-pastel-pink/80 px-4 py-2 rounded-full text-xs font-extrabold">🌸 Pink Edition</button>
+                    <button onclick="filterCollections('blue')" data-filter="blue" class="filter-btn btn-pop bg-pastel-blue/80 px-4 py-2 rounded-full text-xs font-extrabold">☁️ Blue Edition</button>
+                    <button onclick="filterCollections('yellow')" data-filter="yellow" class="filter-btn btn-pop bg-pastel-butter/85 px-4 py-2 rounded-full text-xs font-extrabold">🍋 Butter Yellow</button>
+                    <button onclick="filterCollections('coklat')" data-filter="coklat" class="filter-btn btn-pop bg-[#E6D5C3]/80 px-4 py-2 rounded-full text-xs font-extrabold">🧸 Coffee Brown</button>
                 </div>
             </div>
 
@@ -731,7 +874,7 @@
         <!-- 5. LOOKBOOK & COMMUNITY GALLERY (model 1.jpg - model 8.jpg, grupk.jpg) -->
         <section id="lookbook" class="scroll-mt-24">
             <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pastel-mint border-2 border-pastel-slate text-xs font-extrabold uppercase">
+                <div class="glass-chip inline-flex items-center gap-2 px-3.5 py-1 rounded-full !bg-pastel-mint/75 text-xs font-extrabold uppercase">
                     <i class="ph-fill ph-camera"></i> #LoopLineInAction
                 </div>
                 <h2 class="font-display text-3xl sm:text-4xl font-bold">Spotted on Our Cuties 📸</h2>
@@ -748,12 +891,12 @@
 
     </main>
 
-    <!-- FOOTER -->
-    <footer class="bg-white border-t-2 border-pastel-slate py-12 px-4 sm:px-6 lg:px-8">
+    <!-- LIQUID GLASS FOOTER -->
+    <footer class="glass-footer py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
             <div class="space-y-3 md:col-span-2">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-full bg-pastel-pink border-2 border-pastel-slate flex items-center justify-center">
+                    <div class="glass-chip w-9 h-9 rounded-full !bg-pastel-pink/80 flex items-center justify-center">
                         <i class="ph-fill ph-sparkle text-lg"></i>
                     </div>
                     <span class="font-display text-2xl font-bold">LoopLine 2.0</span>
@@ -762,8 +905,8 @@
                     Create Your Charm, Loop Your Vibe. Handmade pastel phone straps, bag charms, and custom accessories crafted to brighten your everyday carry.
                 </p>
                 <div class="flex items-center gap-3 pt-1">
-                    <span class="px-3 py-1 rounded-full bg-pastel-pink/60 border border-pastel-slate text-xs font-bold">📍 Jakarta, ID</span>
-                    <span class="px-3 py-1 rounded-full bg-pastel-blue/60 border border-pastel-slate text-xs font-bold">💖 100% Handmade</span>
+                    <span class="glass-chip px-3 py-1 rounded-full !bg-pastel-pink/60 text-xs font-bold">📍 Jakarta, ID</span>
+                    <span class="glass-chip px-3 py-1 rounded-full !bg-pastel-blue/60 text-xs font-bold">💖 100% Handmade</span>
                 </div>
             </div>
 
@@ -780,23 +923,23 @@
             <div class="space-y-3 text-sm">
                 <h4 class="font-display font-bold text-base">Need Custom Bulk Order?</h4>
                 <p class="text-pastel-muted text-xs font-medium">Perfect for birthday souvenirs, event merch, or bestie squads!</p>
-                <button onclick="toggleCartDrawer(true)" class="btn-pop bg-pastel-butter px-4 py-2.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5">
+                <button onclick="toggleCartDrawer(true)" class="btn-pop bg-pastel-butter/85 px-4 py-2.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5">
                     <i class="ph-bold ph-chat-circle-dots text-base"></i> Chat via WhatsApp Checkout
                 </button>
             </div>
         </div>
         <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-pastel-slate/10 text-center text-xs font-semibold text-pastel-muted">
-            © 2026 LoopLine 2.0 — Create Your Charm. Redesigned with Pastel Pop UI.
+            © 2026 LoopLine 2.0 — Create Your Charm. Crafted with Pastel Liquid Glass UI.
         </div>
     </footer>
 
-    <!-- SLIDE-OVER SHOPPING CART DRAWER -->
-    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-pastel-slate/40 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity"></div>
-    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-pastel-bone border-l-2 border-pastel-slate z-50 translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- SLIDE-OVER LIQUID GLASS SHOPPING CART DRAWER -->
+    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-pastel-slate/30 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity"></div>
+    <aside id="cart-drawer" class="liquid-glass-panel fixed top-0 right-0 h-full w-full max-w-md z-50 translate-x-full transition-transform duration-300 flex flex-col !rounded-none sm:!rounded-l-[32px]">
         <!-- Drawer Header -->
-        <div class="p-5 bg-white border-b-2 border-pastel-slate flex items-center justify-between">
+        <div class="p-5 bg-white/45 border-b border-pastel-slate/10 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-full bg-pastel-pink border-2 border-pastel-slate flex items-center justify-center">
+                <div class="glass-chip w-9 h-9 rounded-full !bg-pastel-pink/80 flex items-center justify-center">
                     <i class="ph-bold ph-shopping-bag text-lg"></i>
                 </div>
                 <div>
@@ -804,7 +947,7 @@
                     <p id="drawer-subtitle" class="text-xs text-pastel-muted font-semibold">Ready to loop your vibe</p>
                 </div>
             </div>
-            <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-full bg-pastel-bone border-2 border-pastel-slate flex items-center justify-center hover:bg-pastel-pink">
+            <button onclick="toggleCartDrawer(false)" class="glass-chip w-9 h-9 rounded-full flex items-center justify-center hover:!bg-pastel-pink/75">
                 <i class="ph-bold ph-x text-base"></i>
             </button>
         </div>
@@ -815,7 +958,7 @@
         </div>
 
         <!-- Drawer Footer / Checkout -->
-        <div class="p-5 bg-white border-t-2 border-pastel-slate space-y-4">
+        <div class="p-5 bg-white/50 border-t border-pastel-slate/10 space-y-4">
             <div class="space-y-1.5 text-sm">
                 <div class="flex justify-between font-semibold text-pastel-muted">
                     <span>Subtotal</span>
@@ -827,19 +970,19 @@
                 </div>
             </div>
 
-            <button onclick="openCheckoutModal()" class="w-full btn-pop bg-pastel-pink hover:bg-pastel-pinkDark py-3.5 rounded-2xl font-display font-bold text-base flex items-center justify-center gap-2">
+            <button onclick="openCheckoutModal()" class="w-full btn-pop bg-pastel-pink/85 hover:bg-pastel-pinkDark/90 py-3.5 rounded-2xl font-display font-bold text-base flex items-center justify-center gap-2">
                 <i class="ph-bold ph-whatsapp-logo text-xl"></i>
                 Checkout & Copy Order Summary
             </button>
         </div>
     </aside>
 
-    <!-- CHECKOUT / ORDER SUMMARY MODAL -->
-    <div id="checkout-modal" class="fixed inset-0 bg-pastel-slate/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="card-pastel bg-white rounded-[32px] max-w-md w-full p-6 sm:p-8 space-y-5 animate-pop">
+    <!-- LIQUID GLASS CHECKOUT / ORDER SUMMARY MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 bg-pastel-slate/35 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="liquid-glass-panel rounded-[32px] max-w-md w-full p-6 sm:p-8 space-y-5 animate-pop">
             <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-pastel-mint border border-pastel-slate text-xs font-extrabold">Order Ready ✨</span>
-                <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-pastel-bone border border-pastel-slate flex items-center justify-center">
+                <span class="glass-chip px-3 py-1 rounded-full !bg-pastel-mint/85 text-xs font-extrabold">Order Ready ✨</span>
+                <button onclick="closeCheckoutModal()" class="glass-chip w-8 h-8 rounded-full flex items-center justify-center">
                     <i class="ph-bold ph-x"></i>
                 </button>
             </div>
@@ -847,12 +990,12 @@
                 <h3 class="font-display text-2xl font-bold">LoopLine 2.0 Order Summary</h3>
                 <p class="text-xs text-pastel-muted font-medium mt-1">Copy your custom charm recipe below to send via WhatsApp or DM!</p>
             </div>
-            <textarea id="checkout-summary-text" readonly rows="7" class="w-full p-3.5 rounded-2xl bg-pastel-bone border-2 border-pastel-slate text-xs font-mono font-semibold focus:outline-none"></textarea>
+            <textarea id="checkout-summary-text" readonly rows="7" class="glass-input w-full p-3.5 rounded-2xl text-xs font-mono font-semibold focus:outline-none"></textarea>
             <div class="flex gap-3">
-                <button onclick="copyOrderSummary()" class="flex-1 btn-pop bg-pastel-butter py-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-1.5">
+                <button onclick="copyOrderSummary()" class="flex-1 btn-pop bg-pastel-butter/85 py-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-1.5">
                     <i class="ph-bold ph-copy text-base"></i> Copy Summary
                 </button>
-                <button onclick="closeCheckoutModal()" class="btn-pop bg-pastel-pink px-5 py-3 rounded-2xl font-display font-bold text-sm">
+                <button onclick="closeCheckoutModal()" class="btn-pop bg-pastel-pink/85 px-5 py-3 rounded-2xl font-display font-bold text-sm">
                     Done
                 </button>
             </div>
@@ -867,9 +1010,8 @@
         // ==========================================
         // 0. 60FPS LIQUID GLASS REFRACTION ENGINE
         // ==========================================
-        // Generates a smooth convex-edge normal map (R=X, G=Y) once on load/resize
-        // so the browser GPU compositor handles real-time scroll refraction at 60fps
-        // with zero per-frame JavaScript scroll overhead.
+        let supportsSvgRefraction = false;
+
         function buildRoundedLensDisplacementMap(width, height, radius, bezelRatio = 0.36) {
             const scale = Math.min(1, 320 / Math.max(width, height));
             const w = Math.max(32, Math.round(width * scale));
@@ -898,7 +1040,6 @@
                     const qx = Math.max(px, 0);
                     const qy = Math.max(py, 0);
 
-                    // Signed distance inside rounded rect (negative inside)
                     const sd = Math.hypot(qx, qy) + Math.min(Math.max(px, py), 0) - r;
                     const distFromEdge = Math.max(0, -sd);
 
@@ -906,7 +1047,6 @@
                     let gVal = 128;
 
                     if (distFromEdge < bezel) {
-                        // Outward unit normal at edge
                         let nx = 0;
                         let ny = 0;
                         if (px > 0 || py > 0) {
@@ -919,7 +1059,6 @@
                             ny = Math.sign(dy);
                         }
 
-                        // Convex glass lens curve: strong bend at outer rim, flat in center
                         const t = 1 - (distFromEdge / bezel);
                         const bend = Math.pow(t, 2.1);
 
@@ -941,16 +1080,14 @@
 
         function initLiquidGlass() {
             const nav = document.getElementById('main-liquid-nav');
-            const mobileMenu = document.getElementById('mobile-menu');
             const navMapEl = document.getElementById('liquid-glass-nav-map');
             const panelMapEl = document.getElementById('liquid-glass-panel-map');
             if (!nav || !navMapEl) return;
 
-            // Enable GPU SVG backdrop refraction on Chromium browsers (Safari/Firefox use smooth blur+saturate fallback)
-            const supportsSvgBackdrop = !!window.chrome && CSS.supports('backdrop-filter', 'blur(1px)');
+            supportsSvgRefraction = !!window.chrome && CSS.supports('backdrop-filter', 'blur(1px)');
 
             function updateMaps() {
-                if (!supportsSvgBackdrop) return;
+                if (!supportsSvgRefraction) return;
                 const rect = nav.getBoundingClientRect();
                 if (rect.width > 0 && rect.height > 0) {
                     const navUri = buildRoundedLensDisplacementMap(rect.width, rect.height, rect.height / 2, 0.38);
@@ -958,22 +1095,23 @@
                     nav.classList.add('has-refraction');
                 }
                 if (panelMapEl) {
-                    const panelUri = buildRoundedLensDisplacementMap(360, 260, 24, 0.22);
+                    const panelUri = buildRoundedLensDisplacementMap(360, 280, 28, 0.20);
                     panelMapEl.setAttribute('href', panelUri);
-                    mobileMenu.classList.add('has-refraction');
+                    document.querySelectorAll('.liquid-glass-panel').forEach(el => {
+                        el.classList.add('has-refraction');
+                    });
                 }
             }
 
             updateMaps();
 
-            // Debounced resize so lens aspect ratio stays accurate without hurting FPS
             let resizeTimer;
             window.addEventListener('resize', () => {
                 clearTimeout(resizeTimer);
                 resizeTimer = setTimeout(updateMaps, 180);
             }, { passive: true });
 
-            // rAF-throttled subtle specular highlight following cursor over navbar
+            // rAF-throttled specular caustic glow following cursor over navbar
             let rafId = null;
             nav.addEventListener('pointermove', (e) => {
                 if (rafId) return;
@@ -1011,7 +1149,7 @@
                 name: 'Charm 01 • Pastel Bow',
                 shortName: 'Pastel Bow',
                 file: 'charm 1.jpg',
-                bg: '#FFD6E0',
+                bg: 'rgba(255, 214, 224, 0.72)',
                 svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-xs">
                         <path d="M32 30 C 12 10, 6 44, 32 36 C 58 44, 52 10, 32 30 Z" fill="#FF9EBB" stroke="#2D2A32" stroke-width="3.5" stroke-linejoin="round"/>
                         <path d="M28 36 L 18 54 L 27 50 L 31 38" fill="#FF9EBB" stroke="#2D2A32" stroke-width="3.5" stroke-linejoin="round"/>
@@ -1024,7 +1162,7 @@
                 name: 'Charm 02 • Star Candy',
                 shortName: 'Star Candy',
                 file: 'charm 2.jpg',
-                bg: '#FFF4BD',
+                bg: 'rgba(255, 244, 189, 0.76)',
                 svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-xs">
                         <polygon points="32,8 39,22 55,24 43,35 46,51 32,43 18,51 21,35 9,24 25,22" fill="#FDE047" stroke="#2D2A32" stroke-width="3.5" stroke-linejoin="round"/>
                         <circle cx="27" cy="29" r="2.2" fill="#2D2A32"/>
@@ -1037,7 +1175,7 @@
                 name: 'Charm 03 • Gummy Bear',
                 shortName: 'Gummy Bear',
                 file: 'charm 3.jpg',
-                bg: '#E8D7FF',
+                bg: 'rgba(232, 215, 255, 0.72)',
                 svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-xs">
                         <circle cx="20" cy="16" r="7" fill="#C084FC" stroke="#2D2A32" stroke-width="3.5"/>
                         <circle cx="44" cy="16" r="7" fill="#C084FC" stroke="#2D2A32" stroke-width="3.5"/>
@@ -1052,7 +1190,7 @@
                 name: 'Charm 04 • Daisy Bloom',
                 shortName: 'Daisy Bloom',
                 file: 'charm 4.jpg',
-                bg: '#D8F8E1',
+                bg: 'rgba(216, 248, 225, 0.72)',
                 svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-xs">
                         <g fill="#FFFFFF" stroke="#2D2A32" stroke-width="3.2">
                             <circle cx="32" cy="15" r="8"/><circle cx="32" cy="49" r="8"/>
@@ -1068,7 +1206,7 @@
                 name: 'Charm 05 • Puffy Heart',
                 shortName: 'Puffy Heart',
                 file: 'Charm 5.jpg',
-                bg: '#FFD6E0',
+                bg: 'rgba(255, 214, 224, 0.72)',
                 svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-xs">
                         <path d="M32 52 C 32 52, 10 38, 10 23 C 10 14, 18 10, 25 14 C 29 16, 32 20, 32 20 C 32 20, 35 16, 39 14 C 46 10, 54 14, 54 23 C 54 38, 32 52, 32 52 Z" fill="#FB7185" stroke="#2D2A32" stroke-width="3.5" stroke-linejoin="round"/>
                         <path d="M18 21 A 5 5 0 0 1 23 17" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
@@ -1079,7 +1217,7 @@
                 name: 'Charm 06 • Sky Butterfly',
                 shortName: 'Sky Butterfly',
                 file: 'Charm 6.jpg',
-                bg: '#D6EFFF',
+                bg: 'rgba(214, 239, 255, 0.76)',
                 svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-xs">
                         <path d="M30 28 C 12 8, 6 28, 22 35 C 10 42, 18 56, 30 40 Z" fill="#7DD3FC" stroke="#2D2A32" stroke-width="3.5" stroke-linejoin="round"/>
                         <path d="M34 28 C 52 8, 58 28, 42 35 C 54 42, 46 56, 34 40 Z" fill="#7DD3FC" stroke="#2D2A32" stroke-width="3.5" stroke-linejoin="round"/>
@@ -1091,7 +1229,7 @@
                 name: 'Charm 07 • Pearl Clover',
                 shortName: 'Pearl Clover',
                 file: 'Charm 7.jpg',
-                bg: '#FAF8F5',
+                bg: 'rgba(250, 248, 245, 0.78)',
                 svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-xs">
                         <circle cx="32" cy="18" r="10" fill="#F8FAFC" stroke="#2D2A32" stroke-width="3.5"/>
                         <circle cx="32" cy="46" r="10" fill="#F8FAFC" stroke="#2D2A32" stroke-width="3.5"/>
@@ -1105,7 +1243,7 @@
                 name: 'Charm 08 • Sweet Cherry',
                 shortName: 'Sweet Cherry',
                 file: 'Charm 8.jpg',
-                bg: '#FFE4E6',
+                bg: 'rgba(255, 228, 230, 0.76)',
                 svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-xs">
                         <path d="M22 38 Q 28 18 36 12" fill="none" stroke="#2D2A32" stroke-width="3.5" stroke-linecap="round"/>
                         <path d="M44 38 Q 38 20 36 12" fill="none" stroke="#2D2A32" stroke-width="3.5" stroke-linecap="round"/>
@@ -1124,7 +1262,7 @@
                 subtitle: 'Baby Pink Cord + Bow & Puffy Heart',
                 price: 49000,
                 image: 'pink.jpg',
-                accentBg: 'bg-pastel-pink',
+                accentBg: 'bg-pastel-pink/55',
                 badge: 'Best Seller 🌸',
                 presetStrap: 'baby-pink',
                 presetCharms: ['charm-1', 'charm-5', 'charm-7']
@@ -1136,7 +1274,7 @@
                 subtitle: 'Baby Blue Cord + Butterfly & Star',
                 price: 49000,
                 image: 'biru.jpg',
-                accentBg: 'bg-pastel-blue',
+                accentBg: 'bg-pastel-blue/55',
                 badge: 'Fresh Drop ☁️',
                 presetStrap: 'baby-blue',
                 presetCharms: ['charm-6', 'charm-2', 'charm-4']
@@ -1148,7 +1286,7 @@
                 subtitle: 'Butter Yellow Cord + Daisy & Star',
                 price: 49000,
                 image: 'yellow.jpg',
-                accentBg: 'bg-pastel-butter',
+                accentBg: 'bg-pastel-butter/60',
                 badge: 'Sunny Vibe 🍋',
                 presetStrap: 'butter',
                 presetCharms: ['charm-2', 'charm-4', 'charm-8']
@@ -1160,7 +1298,7 @@
                 subtitle: 'Coffee Cord + Gummy Bear & Pearl',
                 price: 49000,
                 image: 'coklat.jpg',
-                accentBg: 'bg-[#E6D5C3]',
+                accentBg: 'bg-[#E6D5C3]/60',
                 badge: 'Aesthetic 🧸',
                 presetStrap: 'brown-coffee',
                 presetCharms: ['charm-3', 'charm-7', 'charm-1']
@@ -1169,15 +1307,15 @@
 
         // Lookbook Models (model 1.jpg to model 8.jpg + grupk.jpg)
         const LOOKBOOK_ITEMS = [
-            { file: 'model 1.jpg', tag: 'Mirror Selfie • Baby Pink', span: 'col-span-1 row-span-1', bg: 'bg-pastel-pink' },
-            { file: 'model 2.jpg', tag: 'Tote Bag Clip • Butter Yellow', span: 'col-span-1 row-span-1', bg: 'bg-pastel-butter' },
-            { file: 'grupk.jpg', tag: 'Bestie Squad Goals ✨', span: 'col-span-2 row-span-1', bg: 'bg-pastel-lavender' },
-            { file: 'model 3.jpg', tag: 'Digicam Wrist Strap', span: 'col-span-1 row-span-1', bg: 'bg-pastel-blue' },
-            { file: 'model 4.jpg', tag: 'Coffee Tone OOTD', span: 'col-span-1 row-span-1', bg: 'bg-pastel-mint' },
-            { file: 'model 5.jpg', tag: 'Magenta Pop Accent', span: 'col-span-1 row-span-1', bg: 'bg-pastel-pink' },
-            { file: 'model 6.jpg', tag: 'Pastel Blue Keyring', span: 'col-span-1 row-span-1', bg: 'bg-pastel-blue' },
-            { file: 'model 7.jpg', tag: 'Bone White Minimalist', span: 'col-span-1 row-span-1', bg: 'bg-pastel-butter' },
-            { file: 'model 8.jpg', tag: 'Custom 4-Charm Stack', span: 'col-span-1 row-span-1', bg: 'bg-pastel-lavender' }
+            { file: 'model 1.jpg', tag: 'Mirror Selfie • Baby Pink', span: 'col-span-1 row-span-1', bg: 'bg-pastel-pink/55' },
+            { file: 'model 2.jpg', tag: 'Tote Bag Clip • Butter Yellow', span: 'col-span-1 row-span-1', bg: 'bg-pastel-butter/55' },
+            { file: 'grupk.jpg', tag: 'Bestie Squad Goals ✨', span: 'col-span-2 row-span-1', bg: 'bg-pastel-lavender/55' },
+            { file: 'model 3.jpg', tag: 'Digicam Wrist Strap', span: 'col-span-1 row-span-1', bg: 'bg-pastel-blue/55' },
+            { file: 'model 4.jpg', tag: 'Coffee Tone OOTD', span: 'col-span-1 row-span-1', bg: 'bg-pastel-mint/55' },
+            { file: 'model 5.jpg', tag: 'Magenta Pop Accent', span: 'col-span-1 row-span-1', bg: 'bg-pastel-pink/55' },
+            { file: 'model 6.jpg', tag: 'Pastel Blue Keyring', span: 'col-span-1 row-span-1', bg: 'bg-pastel-blue/55' },
+            { file: 'model 7.jpg', tag: 'Bone White Minimalist', span: 'col-span-1 row-span-1', bg: 'bg-pastel-butter/55' },
+            { file: 'model 8.jpg', tag: 'Custom 4-Charm Stack', span: 'col-span-1 row-span-1', bg: 'bg-pastel-lavender/55' }
         ];
 
         // ==========================================
@@ -1197,7 +1335,6 @@
             }
         ];
 
-        // Helper: Format IDR Currency
         function formatIDR(amount) {
             return 'Rp ' + amount.toLocaleString('id-ID');
         }
@@ -1211,8 +1348,8 @@
                 const isSelected = currentStrap.id === strap.id;
                 return `
                     <button onclick="selectStrapColor('${strap.id}')" 
-                            class="group p-3 rounded-2xl border-2 border-pastel-slate text-left transition-all flex items-center gap-3 ${isSelected ? 'bg-pastel-butter/70 shadow-pop-sm -translate-y-0.5' : 'bg-pastel-bone/60 hover:bg-white'}">
-                        <div class="w-9 h-9 rounded-full border-2 border-pastel-slate shrink-0 relative overflow-hidden flex items-center justify-center shadow-xs" style="background-color: ${strap.hex};">
+                            class="glass-chip group p-3 rounded-2xl text-left transition-all flex items-center gap-3 ${isSelected ? '!bg-pastel-butter/75 -translate-y-0.5 ring-2 ring-pastel-slate/30' : 'hover:!bg-white/75'}">
+                        <div class="w-9 h-9 rounded-full border-2 border-white/90 ring-1 ring-pastel-slate/25 shrink-0 relative overflow-hidden flex items-center justify-center shadow-xs" style="background-color: ${strap.hex};">
                             <img src="${strap.file}" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover opacity-85">
                             ${isSelected ? `<i class="ph-bold ph-check text-sm ${strap.id === 'dark-blue' || strap.id === 'brown-coffee' ? 'text-white' : 'text-pastel-slate'}"></i>` : ''}
                         </div>
@@ -1231,10 +1368,10 @@
                 const countInSlots = selectedCharms.filter(id => id === charm.id).length;
                 return `
                     <div onclick="addCharmToNextSlot('${charm.id}')" 
-                         class="card-pastel bg-pastel-bone/50 hover:bg-white rounded-2xl p-3.5 flex flex-col items-center text-center cursor-pointer group transition-transform hover:-translate-y-1 relative">
-                        ${countInSlots > 0 ? `<span class="absolute top-2 right-2 bg-pastel-pink border border-pastel-slate text-[10px] font-extrabold px-2 py-0.5 rounded-full">x${countInSlots}</span>` : ''}
+                         class="glass-chip hover:!bg-white/80 rounded-2xl p-3.5 flex flex-col items-center text-center cursor-pointer group transition-transform hover:-translate-y-1 relative">
+                        ${countInSlots > 0 ? `<span class="glass-chip absolute top-2 right-2 !bg-pastel-pink/90 text-[10px] font-extrabold px-2 py-0.5 rounded-full">x${countInSlots}</span>` : ''}
                         
-                        <div class="w-16 h-16 rounded-2xl border-2 border-pastel-slate flex items-center justify-center mb-2.5 overflow-hidden relative" style="background-color: ${charm.bg};">
+                        <div class="w-16 h-16 rounded-2xl border border-white/80 shadow-inner flex items-center justify-center mb-2.5 overflow-hidden relative" style="background: ${charm.bg};">
                             <img src="${charm.file}" alt="${charm.shortName}" 
                                  onerror="this.style.display='none'" 
                                  class="w-full h-full object-cover absolute inset-0 opacity-90 group-hover:scale-110 transition-transform">
@@ -1251,7 +1388,6 @@
         }
 
         function updateLiveCanvas() {
-            // Update Strap Title & SVG Cord Color
             document.getElementById('preview-strap-title').textContent = `${currentStrap.name} Strap`;
             document.getElementById('strap-color-dot').style.backgroundColor = currentStrap.hex;
             document.getElementById('svg-cord-primary').setAttribute('stroke', currentStrap.hex);
@@ -1261,7 +1397,6 @@
             const repoImg = document.getElementById('repo-strap-img');
             repoImg.src = currentStrap.file;
 
-            // Render 4 Hanging Charm Slots
             let activeCharmCount = 0;
             selectedCharms.forEach((charmId, index) => {
                 const slotEl = document.getElementById(`charm-slot-${index}`);
@@ -1270,29 +1405,27 @@
                     const charmObj = CHARM_OPTIONS.find(c => c.id === charmId);
                     slotEl.innerHTML = `
                         <div class="animate-swing relative group">
-                            <div class="w-16 h-16 rounded-2xl bg-white/95 border-2 border-pastel-slate shadow-pop-sm flex items-center justify-center relative overflow-hidden">
+                            <div class="glass-chip w-16 h-16 rounded-2xl flex items-center justify-center relative overflow-hidden">
                                 <img src="${charmObj.file}" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover absolute inset-0 opacity-30">
                                 <div class="relative z-10">${charmObj.svg}</div>
                             </div>
-                            <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-400 text-white border-2 border-pastel-slate flex items-center justify-center text-xs font-bold">✕</span>
+                            <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-400/95 text-white border border-white flex items-center justify-center text-xs font-bold shadow-sm">✕</span>
                         </div>
                     `;
                 } else {
                     slotEl.innerHTML = `
-                        <div class="w-11 h-11 rounded-full border-2 border-dashed border-pastel-slate/40 bg-white/60 flex items-center justify-center text-xs font-extrabold text-pastel-muted hover:border-pastel-slate hover:bg-white transition-all">
+                        <div class="glass-chip w-11 h-11 rounded-full !border-dashed border-pastel-slate/35 flex items-center justify-center text-xs font-extrabold text-pastel-muted hover:!bg-white/85 transition-all">
                             #${index + 1}
                         </div>
                     `;
                 }
             });
 
-            // Update Slot Counter Pill & Mini Indicators
             document.getElementById('slot-counter-pill').textContent = `${activeCharmCount} / 4 Charms Added`;
             document.getElementById('mini-slot-indicators').innerHTML = selectedCharms.map(c => 
-                `<span class="w-3 h-3 rounded-full border border-pastel-slate ${c ? 'bg-pastel-pinkDark' : 'bg-white'}"></span>`
+                `<span class="w-3 h-3 rounded-full border border-pastel-slate/40 ${c ? 'bg-pastel-pinkDark' : 'bg-white/80'}"></span>`
             ).join('');
 
-            // Update Live Price Calculation
             const totalPrice = BASE_STRAP_PRICE + (activeCharmCount * CHARM_PRICE);
             document.getElementById('custom-total-price').textContent = formatIDR(totalPrice);
             document.getElementById('custom-price-breakdown').textContent = 
@@ -1311,7 +1444,7 @@
         function addCharmToNextSlot(charmId) {
             const emptyIndex = selectedCharms.findIndex(slot => slot === null);
             if (emptyIndex === -1) {
-                showToast('All 4 charm slots are full! Tap a charm on the strap to remove one first ✨', 'bg-pastel-butter');
+                showToast('All 4 charm slots are full! Tap a charm on the strap to remove one first ✨', 'bg-pastel-butter/85');
                 return;
             }
             selectedCharms[emptyIndex] = charmId;
@@ -1331,13 +1464,13 @@
             selectedCharms = [null, null, null, null];
             renderCharmsPicker();
             updateLiveCanvas();
-            showToast('Canvas cleared! Pick your fresh charms 🎨', 'bg-pastel-blue');
+            showToast('Canvas cleared! Pick your fresh charms 🎨', 'bg-pastel-blue/85');
         }
 
         function randomizeCustomCharm() {
             const randomStrap = STRAP_OPTIONS[Math.floor(Math.random() * STRAP_OPTIONS.length)];
             currentStrap = randomStrap;
-            const numCharms = Math.floor(Math.random() * 3) + 2; // 2 to 4 charms
+            const numCharms = Math.floor(Math.random() * 3) + 2;
             selectedCharms = [null, null, null, null];
             for (let i = 0; i < numCharms; i++) {
                 const randomCharm = CHARM_OPTIONS[Math.floor(Math.random() * CHARM_OPTIONS.length)];
@@ -1346,7 +1479,7 @@
             renderStrapSwatches();
             renderCharmsPicker();
             updateLiveCanvas();
-            showToast(`Randomized: ${currentStrap.name} + ${numCharms} cute charms! 🎲`, 'bg-pastel-lavender');
+            showToast(`Randomized: ${currentStrap.name} + ${numCharms} cute charms! 🎲`, 'bg-pastel-lavender/85');
         }
 
         function addCustomStrapToCart() {
@@ -1374,7 +1507,7 @@
 
             document.getElementById('custom-gift-note').value = '';
             updateCartUI();
-            showToast('Custom strap added to your bag! 🛍️✨', 'bg-pastel-mint');
+            showToast('Custom strap added to your bag! 🛍️✨', 'bg-pastel-mint/85');
             toggleCartDrawer(true);
         }
 
@@ -1384,7 +1517,7 @@
         function shakeMysteryBox() {
             const boxCard = document.getElementById('mystery-box-card');
             boxCard.classList.remove('animate-shake');
-            void boxCard.offsetWidth; // trigger reflow
+            void boxCard.offsetWidth;
             boxCard.classList.add('animate-shake');
 
             const randStrap = STRAP_OPTIONS[Math.floor(Math.random() * STRAP_OPTIONS.length)];
@@ -1412,7 +1545,7 @@
             renderCharmsPicker();
             updateLiveCanvas();
             document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
-            showToast('Mystery pull loaded into Custom Studio! ✨', 'bg-pastel-butter');
+            showToast('Mystery pull loaded into Custom Studio! ✨', 'bg-pastel-butter/85');
         }
 
         function addMysteryBoxToCart() {
@@ -1425,7 +1558,7 @@
                 colorHex: '#E8D7FF'
             });
             updateCartUI();
-            showToast('Mystery Box added to your bag! 🎁', 'bg-pastel-lavender');
+            showToast('Mystery Box added to your bag! 🎁', 'bg-pastel-lavender/85');
             toggleCartDrawer(true);
         }
 
@@ -1439,18 +1572,17 @@
                 : READY_COLLECTIONS.filter(item => item.category === filter);
 
             grid.innerHTML = filtered.map(item => `
-                <div class="card-pastel bg-white rounded-[28px] p-4 flex flex-col justify-between group hover:-translate-y-1 transition-transform">
+                <div class="card-pastel rounded-[28px] p-4 flex flex-col justify-between group hover:-translate-y-1 transition-transform">
                     <div>
-                        <div class="${item.accentBg} border-2 border-pastel-slate rounded-2xl h-52 relative overflow-hidden flex items-center justify-center p-4">
-                            <span class="absolute top-3 left-3 bg-white border border-pastel-slate text-[11px] font-extrabold px-2.5 py-1 rounded-full z-10">
+                        <div class="${item.accentBg} border border-white/80 rounded-2xl h-52 relative overflow-hidden flex items-center justify-center p-4 shadow-inner">
+                            <span class="glass-chip absolute top-3 left-3 text-[11px] font-extrabold px-2.5 py-1 rounded-full z-10">
                                 ${item.badge}
                             </span>
                             <img src="${item.image}" alt="${item.name}" 
                                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                  class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform">
-                            <!-- Cute SVG fallback if local image isn't found -->
                             <div class="hidden flex flex-col items-center justify-center text-center">
-                                <div class="w-20 h-20 rounded-full bg-white/90 border-2 border-pastel-slate flex items-center justify-center shadow-pop-sm mb-2">
+                                <div class="glass-chip w-20 h-20 rounded-full flex items-center justify-center mb-2">
                                     <i class="ph-fill ph-sparkle text-3xl text-pastel-slate"></i>
                                 </div>
                                 <span class="text-xs font-extrabold uppercase tracking-wider">${item.name}</span>
@@ -1466,10 +1598,10 @@
                     <div class="mt-4 pt-3 border-t border-pastel-slate/10 flex items-center justify-between gap-2">
                         <span class="font-display font-bold text-lg text-pastel-slate">${formatIDR(item.price)}</span>
                         <div class="flex items-center gap-1.5">
-                            <button onclick="customizePreset('${item.id}')" title="Edit in Studio" class="px-3 py-2 rounded-xl bg-pastel-bone border-2 border-pastel-slate text-xs font-bold hover:bg-pastel-butter transition-colors">
+                            <button onclick="customizePreset('${item.id}')" title="Edit in Studio" class="glass-chip px-3 py-2 rounded-xl text-xs font-bold hover:!bg-pastel-butter/80 transition-colors">
                                 Customize
                             </button>
-                            <button onclick="addReadySetToCart('${item.id}')" class="btn-pop bg-pastel-pink px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1">
+                            <button onclick="addReadySetToCart('${item.id}')" class="btn-pop bg-pastel-pink/85 px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1">
                                 <i class="ph-bold ph-plus"></i> Add
                             </button>
                         </div>
@@ -1481,9 +1613,9 @@
         function filterCollections(category) {
             document.querySelectorAll('#collection-filters .filter-btn').forEach(btn => {
                 if (btn.dataset.filter === category) {
-                    btn.classList.add('ring-2', 'ring-pastel-slate', 'scale-105');
+                    btn.classList.add('ring-2', 'ring-pastel-slate/50', 'scale-105');
                 } else {
-                    btn.classList.remove('ring-2', 'ring-pastel-slate', 'scale-105');
+                    btn.classList.remove('ring-2', 'ring-pastel-slate/50', 'scale-105');
                 }
             });
             renderCollections(category);
@@ -1497,7 +1629,7 @@
             renderCharmsPicker();
             updateLiveCanvas();
             document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
-            showToast(`Loaded "${preset.name}" into Custom Studio! ✨`, 'bg-pastel-pink');
+            showToast(`Loaded "${preset.name}" into Custom Studio! ✨`, 'bg-pastel-pink/85');
         }
 
         function addReadySetToCart(presetId) {
@@ -1512,27 +1644,26 @@
                 colorHex: '#FFD6E0'
             });
             updateCartUI();
-            showToast(`${preset.name} added to your bag! 💖`, 'bg-pastel-pink');
+            showToast(`${preset.name} added to your bag! 💖`, 'bg-pastel-pink/85');
         }
 
         function renderLookbook() {
             const grid = document.getElementById('lookbook-grid');
-            grid.innerHTML = LOOKBOOK_ITEMS.map((item, idx) => `
+            grid.innerHTML = LOOKBOOK_ITEMS.map((item) => `
                 <div class="${item.span} ${item.bg} card-pastel rounded-3xl overflow-hidden relative group min-h-[210px] sm:min-h-[240px] flex items-center justify-center">
                     <img src="${item.file}" alt="${item.tag}" 
                          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                          class="w-full h-full object-cover inset-0 absolute group-hover:scale-105 transition-transform duration-500">
                     
-                    <!-- Aesthetic Fallback Card if model image isn't in local directory -->
                     <div class="hidden p-6 text-center flex flex-col items-center justify-center">
-                        <div class="w-12 h-12 rounded-2xl bg-white border-2 border-pastel-slate shadow-pop-sm flex items-center justify-center mb-2">
+                        <div class="glass-chip w-12 h-12 rounded-2xl flex items-center justify-center mb-2">
                             <i class="ph-fill ph-camera text-xl"></i>
                         </div>
                         <span class="font-display font-bold text-sm text-pastel-slate">${item.tag}</span>
                         <span class="text-[11px] font-semibold text-pastel-muted mt-0.5">${item.file}</span>
                     </div>
 
-                    <div class="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-xs border-2 border-pastel-slate rounded-2xl px-3 py-2 flex items-center justify-between">
+                    <div class="glass-chip absolute bottom-3 left-3 right-3 rounded-2xl px-3 py-2 flex items-center justify-between">
                         <span class="text-xs font-extrabold truncate">${item.tag}</span>
                         <a href="#studio" class="text-[11px] font-extrabold text-pink-600 shrink-0 ml-2">Recreate →</a>
                     </div>
@@ -1552,7 +1683,7 @@
             if (cart.length === 0) {
                 container.innerHTML = `
                     <div class="h-64 flex flex-col items-center justify-center text-center p-6">
-                        <div class="w-16 h-16 rounded-full bg-pastel-pink/60 border-2 border-pastel-slate flex items-center justify-center text-2xl mb-3">
+                        <div class="glass-chip w-16 h-16 rounded-full !bg-pastel-pink/65 flex items-center justify-center text-2xl mb-3">
                             🛍️
                         </div>
                         <h4 class="font-display font-bold text-lg">Your bag is empty</h4>
@@ -1561,16 +1692,16 @@
                 `;
             } else {
                 container.innerHTML = cart.map((item, idx) => `
-                    <div class="bg-white border-2 border-pastel-slate rounded-2xl p-3.5 shadow-xs flex items-start justify-between gap-3">
+                    <div class="glass-chip rounded-2xl p-3.5 flex items-start justify-between gap-3">
                         <div class="flex items-start gap-3">
-                            <div class="w-10 h-10 rounded-xl border-2 border-pastel-slate shrink-0 mt-0.5" style="background-color: ${item.colorHex || '#FFD6E0'};"></div>
+                            <div class="w-10 h-10 rounded-xl border border-white/90 ring-1 ring-pastel-slate/20 shrink-0 mt-0.5 shadow-xs" style="background-color: ${item.colorHex || '#FFD6E0'};"></div>
                             <div>
                                 <h4 class="font-display font-bold text-sm text-pastel-slate">${item.title}</h4>
                                 <p class="text-[11px] text-pastel-muted font-medium leading-snug mt-0.5">${item.details}</p>
                                 <div class="font-display font-bold text-sm text-pink-600 mt-1.5">${formatIDR(item.price * item.qty)}</div>
                             </div>
                         </div>
-                        <div class="flex items-center gap-1 bg-pastel-bone border border-pastel-slate rounded-full px-2 py-0.5">
+                        <div class="glass-chip flex items-center gap-1 rounded-full px-2 py-0.5">
                             <button onclick="changeCartQty(${idx}, -1)" class="text-xs font-extrabold px-1">-</button>
                             <span class="text-xs font-extrabold px-1">${item.qty}</span>
                             <button onclick="changeCartQty(${idx}, 1)" class="text-xs font-extrabold px-1">+</button>
@@ -1608,7 +1739,7 @@
 
         function openCheckoutModal() {
             if (cart.length === 0) {
-                showToast('Add at least 1 charm strap to your bag first! ✨', 'bg-pastel-butter');
+                showToast('Add at least 1 charm strap to your bag first! ✨', 'bg-pastel-butter/85');
                 return;
             }
             const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
@@ -1635,7 +1766,7 @@
             const textarea = document.getElementById('checkout-summary-text');
             textarea.select();
             document.execCommand('copy');
-            showToast('Order summary copied to clipboard! Ready to paste in WhatsApp 💬', 'bg-pastel-mint');
+            showToast('Order summary copied to clipboard! Ready to paste in WhatsApp 💬', 'bg-pastel-mint/85');
         }
 
         // ==========================================
@@ -1646,10 +1777,10 @@
             menu.classList.toggle('hidden');
         }
 
-        function showToast(message, bgClass = 'bg-pastel-pink') {
+        function showToast(message, bgClass = 'bg-pastel-pink/85') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = `${bgClass} border-2 border-pastel-slate shadow-pop-sm rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold text-pastel-slate flex items-center gap-2 animate-pop pointer-events-auto`;
+            toast.className = `liquid-glass-panel ${supportsSvgRefraction ? 'has-refraction' : ''} ${bgClass} rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold text-pastel-slate flex items-center gap-2 animate-pop pointer-events-auto`;
             toast.innerHTML = `<i class="ph-fill ph-sparkle text-base"></i> <span>${message}</span>`;
             container.appendChild(toast);
             setTimeout(() => {
