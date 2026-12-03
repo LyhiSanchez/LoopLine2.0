@@ -60,6 +60,135 @@
             background-size: 24px 24px;
         }
 
+        /* ==========================================
+           60FPS PASTEL LIQUID GLASS (OPTICAL REFRACTION)
+           ========================================== */
+        .liquid-glass-nav {
+            position: relative;
+            isolation: isolate;
+            transform: translateZ(0);
+            will-change: transform;
+            /* Translucent pastel-tinted crystal so scrolling content visibly bends behind it */
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.44) 0%,
+                rgba(255, 214, 224, 0.22) 34%,
+                rgba(214, 239, 255, 0.24) 68%,
+                rgba(255, 244, 189, 0.26) 100%
+            );
+            /* Cross-browser glass fallback (Safari / Firefox) */
+            -webkit-backdrop-filter: blur(14px) saturate(185%) brightness(1.04);
+            backdrop-filter: blur(14px) saturate(185%) brightness(1.04);
+            /* Crisp glass rim + Neo-Pastel slate accent */
+            border: 1.5px solid rgba(45, 42, 50, 0.22);
+            box-shadow:
+                0 10px 30px -8px rgba(45, 42, 50, 0.16),
+                0 3px 0 0 rgba(45, 42, 50, 0.14),
+                inset 0 2px 1px 0 rgba(255, 255, 255, 0.88),
+                inset 0 -2px 4px 0 rgba(255, 158, 187, 0.24),
+                inset 2px 0 5px 0 rgba(214, 239, 255, 0.45),
+                inset -2px 0 5px 0 rgba(232, 215, 255, 0.45);
+        }
+
+        /* Real-time GPU SVG displacement refraction (applied on Chromium engines for locked 60fps) */
+        .liquid-glass-nav.has-refraction {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.30) 0%,
+                rgba(255, 214, 224, 0.16) 35%,
+                rgba(214, 239, 255, 0.18) 68%,
+                rgba(255, 244, 189, 0.20) 100%
+            );
+            -webkit-backdrop-filter: url(#liquid-glass-nav-filter) saturate(175%) brightness(1.03);
+            backdrop-filter: url(#liquid-glass-nav-filter) saturate(175%) brightness(1.03);
+        }
+
+        /* Specular caustic sheen & pointer-reactive liquid highlight */
+        .liquid-glass-nav::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(
+                    220px circle at var(--glass-x, 50%) var(--glass-y, 0%),
+                    rgba(255, 255, 255, 0.58),
+                    rgba(255, 214, 224, 0.16) 42%,
+                    transparent 72%
+                ),
+                linear-gradient(
+                    180deg,
+                    rgba(255, 255, 255, 0.52) 0%,
+                    rgba(255, 255, 255, 0.08) 38%,
+                    rgba(255, 255, 255, 0) 65%
+                );
+            opacity: 0.95;
+        }
+
+        /* Subtle pastel prismatic edge ring */
+        .liquid-glass-nav::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.5px;
+            pointer-events: none;
+            z-index: 0;
+            background: linear-gradient(
+                120deg,
+                rgba(255, 255, 255, 0.95) 0%,
+                rgba(255, 214, 224, 0.75) 28%,
+                rgba(214, 239, 255, 0.75) 55%,
+                rgba(255, 244, 189, 0.8) 78%,
+                rgba(255, 255, 255, 0.9) 100%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .liquid-glass-nav > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Mobile dropdown matching liquid glass */
+        .liquid-glass-panel {
+            position: relative;
+            isolation: isolate;
+            transform: translateZ(0);
+            background: linear-gradient(
+                150deg,
+                rgba(255, 255, 255, 0.52) 0%,
+                rgba(255, 214, 224, 0.24) 50%,
+                rgba(214, 239, 255, 0.26) 100%
+            );
+            -webkit-backdrop-filter: blur(18px) saturate(185%) brightness(1.04);
+            backdrop-filter: blur(18px) saturate(185%) brightness(1.04);
+            border: 1.5px solid rgba(45, 42, 50, 0.22);
+            box-shadow:
+                0 16px 36px -10px rgba(45, 42, 50, 0.2),
+                inset 0 2px 1px rgba(255, 255, 255, 0.85),
+                inset 0 -2px 6px rgba(232, 215, 255, 0.35);
+        }
+
+        .liquid-glass-panel.has-refraction {
+            -webkit-backdrop-filter: url(#liquid-glass-panel-filter) saturate(175%) brightness(1.03);
+            backdrop-filter: url(#liquid-glass-panel-filter) saturate(175%) brightness(1.03);
+        }
+
+        /* Glass nav links stay crisp over any scrolling color */
+        .nav-glass-link {
+            text-shadow: 0 1px 8px rgba(250, 248, 245, 0.85);
+            transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .nav-glass-link:hover {
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+            transform: translateY(-1px);
+        }
+
         /* Custom playful animations */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -133,60 +262,79 @@
 </head>
 <body class="bg-polka selection:bg-pastel-pink selection:text-pastel-slate">
 
+    <!-- Hidden GPU SVG Refraction Filters for Liquid Glass -->
+    <svg class="fixed w-0 h-0 pointer-events-none" aria-hidden="true">
+        <defs>
+            <!-- Pill Navbar Convex Lens Refraction Filter -->
+            <filter id="liquid-glass-nav-filter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                <feImage id="liquid-glass-nav-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap" />
+                <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="28" xChannelSelector="R" yChannelSelector="G" result="refracted" />
+                <feGaussianBlur in="refracted" stdDeviation="1.6" />
+            </filter>
+
+            <!-- Mobile Dropdown Panel Refraction Filter -->
+            <filter id="liquid-glass-panel-filter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                <feImage id="liquid-glass-panel-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap" />
+                <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="22" xChannelSelector="R" yChannelSelector="G" result="refracted" />
+                <feGaussianBlur in="refracted" stdDeviation="2.2" />
+            </filter>
+        </defs>
+    </svg>
+
     <!-- Top Announcement Marquee Bar -->
     <div class="bg-pastel-butter border-b-2 border-pastel-slate py-2 px-4 text-center text-xs sm:text-sm font-bold tracking-wide flex items-center justify-center gap-2">
         <span class="inline-block px-2 py-0.5 bg-pastel-pink rounded-full border border-pastel-slate text-[11px]">NEW 2.0</span>
         <span>✨ Free Mini Mystery Sticker on orders above Rp 50.000! Handmade with love ✨</span>
     </div>
 
-    <!-- Sticky Glassmorphism Navbar -->
+    <!-- Sticky Liquid Glass Navbar -->
     <header class="sticky top-3 z-40 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mt-2">
-        <nav class="bg-white/85 backdrop-blur-md border-2 border-pastel-slate rounded-full px-4 sm:px-6 py-3 shadow-pop-sm flex items-center justify-between">
+        <nav id="main-liquid-nav" class="liquid-glass-nav rounded-full px-4 sm:px-6 py-3 flex items-center justify-between">
             <!-- Brand Logo -->
             <a href="#" class="flex items-center gap-2.5 group">
-                <div class="w-10 h-10 rounded-full bg-pastel-pink border-2 border-pastel-slate flex items-center justify-center shadow-sm group-hover:rotate-12 transition-transform">
+                <div class="w-10 h-10 rounded-full bg-pastel-pink/90 border-2 border-pastel-slate flex items-center justify-center shadow-sm group-hover:rotate-12 transition-transform">
                     <i class="ph-fill ph-sparkle text-xl text-pastel-slate"></i>
                 </div>
                 <div>
-                    <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-pastel-slate">LoopLine</span>
-                    <span class="inline-block bg-pastel-blue text-pastel-slate text-xs font-extrabold px-2 py-0.5 rounded-full border border-pastel-slate ml-0.5">2.0</span>
+                    <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-pastel-slate drop-shadow-[0_1px_6px_rgba(250,248,245,0.9)]">LoopLine</span>
+                    <span class="inline-block bg-pastel-blue/90 text-pastel-slate text-xs font-extrabold px-2 py-0.5 rounded-full border border-pastel-slate ml-0.5">2.0</span>
                 </div>
             </a>
 
             <!-- Desktop Nav Links -->
             <div class="hidden md:flex items-center gap-1 lg:gap-2 font-semibold text-sm">
-                <a href="#home" class="px-3.5 py-2 rounded-full hover:bg-pastel-pink/50 transition-colors">Home</a>
-                <a href="#studio" class="px-3.5 py-2 rounded-full bg-pastel-butter/70 border border-pastel-slate/20 hover:bg-pastel-butter transition-colors flex items-center gap-1.5">
+                <a href="#home" class="nav-glass-link px-3.5 py-2 rounded-full hover:bg-pastel-pink/55">Home</a>
+                <a href="#studio" class="nav-glass-link px-3.5 py-2 rounded-full bg-pastel-butter/65 border border-pastel-slate/20 hover:bg-pastel-butter/90 flex items-center gap-1.5">
                     <i class="ph-fill ph-magic-wand text-amber-600"></i> Custom Studio
                 </a>
-                <a href="#mystery" class="px-3.5 py-2 rounded-full hover:bg-pastel-lavender/60 transition-colors">Mystery Box</a>
-                <a href="#collections" class="px-3.5 py-2 rounded-full hover:bg-pastel-blue/60 transition-colors">Ready-to-Wear</a>
-                <a href="#lookbook" class="px-3.5 py-2 rounded-full hover:bg-pastel-mint/60 transition-colors">Lookbook</a>
+                <a href="#mystery" class="nav-glass-link px-3.5 py-2 rounded-full hover:bg-pastel-lavender/65">Mystery Box</a>
+                <a href="#collections" class="nav-glass-link px-3.5 py-2 rounded-full hover:bg-pastel-blue/65">Ready-to-Wear</a>
+                <a href="#lookbook" class="nav-glass-link px-3.5 py-2 rounded-full hover:bg-pastel-mint/65">Lookbook</a>
             </div>
 
-            <!-- Right Actions: Asset Mode Toggle & Cart -->
+            <!-- Right Actions: Cart & Mobile Menu -->
             <div class="flex items-center gap-2.5">
-                <button onclick="toggleCartDrawer(true)" class="btn-pop bg-pastel-pink hover:bg-pastel-pinkDark px-4 py-2 rounded-full font-bold text-sm flex items-center gap-2 relative">
+                <button onclick="toggleCartDrawer(true)" class="btn-pop bg-pastel-pink/95 hover:bg-pastel-pinkDark px-4 py-2 rounded-full font-bold text-sm flex items-center gap-2 relative">
                     <i class="ph-bold ph-shopping-bag text-lg"></i>
                     <span class="hidden sm:inline">My Bag</span>
                     <span id="cart-badge" class="bg-white text-pastel-slate border-2 border-pastel-slate text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center">0</span>
                 </button>
 
                 <!-- Mobile Menu Button -->
-                <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-full bg-pastel-bone border-2 border-pastel-slate flex items-center justify-center">
+                <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-full bg-white/65 backdrop-blur-sm border-2 border-pastel-slate flex items-center justify-center">
                     <i id="mobile-menu-icon" class="ph-bold ph-list text-xl"></i>
                 </button>
             </div>
         </nav>
 
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden md:hidden mt-2 bg-white border-2 border-pastel-slate rounded-3xl p-4 shadow-pop">
+        <!-- Mobile Liquid Glass Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-2 liquid-glass-panel rounded-3xl p-4">
             <div class="flex flex-col gap-2 font-bold text-sm">
-                <a href="#home" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-pastel-pink/40">🏠 Home</a>
-                <a href="#studio" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl bg-pastel-butter/60">✨ Custom Charm Studio</a>
-                <a href="#mystery" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-pastel-lavender/50">🎁 Mystery Box Gacha</a>
-                <a href="#collections" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-pastel-blue/50">🎀 Colorway Collections</a>
-                <a href="#lookbook" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-pastel-mint/50">📸 Lookbook & Models</a>
+                <a href="#home" onclick="toggleMobileMenu()" class="nav-glass-link px-4 py-2.5 rounded-2xl hover:bg-pastel-pink/55">🏠 Home</a>
+                <a href="#studio" onclick="toggleMobileMenu()" class="nav-glass-link px-4 py-2.5 rounded-2xl bg-pastel-butter/65">✨ Custom Charm Studio</a>
+                <a href="#mystery" onclick="toggleMobileMenu()" class="nav-glass-link px-4 py-2.5 rounded-2xl hover:bg-pastel-lavender/60">🎁 Mystery Box Gacha</a>
+                <a href="#collections" onclick="toggleMobileMenu()" class="nav-glass-link px-4 py-2.5 rounded-2xl hover:bg-pastel-blue/60">🎀 Colorway Collections</a>
+                <a href="#lookbook" onclick="toggleMobileMenu()" class="nav-glass-link px-4 py-2.5 rounded-2xl hover:bg-pastel-mint/60">📸 Lookbook & Models</a>
             </div>
         </div>
     </header>
@@ -716,6 +864,128 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
+        // ==========================================
+        // 0. 60FPS LIQUID GLASS REFRACTION ENGINE
+        // ==========================================
+        // Generates a smooth convex-edge normal map (R=X, G=Y) once on load/resize
+        // so the browser GPU compositor handles real-time scroll refraction at 60fps
+        // with zero per-frame JavaScript scroll overhead.
+        function buildRoundedLensDisplacementMap(width, height, radius, bezelRatio = 0.36) {
+            const scale = Math.min(1, 320 / Math.max(width, height));
+            const w = Math.max(32, Math.round(width * scale));
+            const h = Math.max(24, Math.round(height * scale));
+            const r = Math.min(radius * scale, w / 2, h / 2);
+            const bezel = Math.max(6, Math.min(w, h) * bezelRatio);
+
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            const img = ctx.createImageData(w, h);
+            const data = img.data;
+
+            const cx = w / 2;
+            const cy = h / 2;
+            const hx = w / 2;
+            const hy = h / 2;
+
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const dx = x - cx;
+                    const dy = y - cy;
+                    const px = Math.abs(dx) - (hx - r);
+                    const py = Math.abs(dy) - (hy - r);
+                    const qx = Math.max(px, 0);
+                    const qy = Math.max(py, 0);
+
+                    // Signed distance inside rounded rect (negative inside)
+                    const sd = Math.hypot(qx, qy) + Math.min(Math.max(px, py), 0) - r;
+                    const distFromEdge = Math.max(0, -sd);
+
+                    let rVal = 128;
+                    let gVal = 128;
+
+                    if (distFromEdge < bezel) {
+                        // Outward unit normal at edge
+                        let nx = 0;
+                        let ny = 0;
+                        if (px > 0 || py > 0) {
+                            const len = Math.hypot(qx, qy) || 1;
+                            nx = (qx / len) * Math.sign(dx);
+                            ny = (qy / len) * Math.sign(dy);
+                        } else if (px > py) {
+                            nx = Math.sign(dx);
+                        } else {
+                            ny = Math.sign(dy);
+                        }
+
+                        // Convex glass lens curve: strong bend at outer rim, flat in center
+                        const t = 1 - (distFromEdge / bezel);
+                        const bend = Math.pow(t, 2.1);
+
+                        rVal = Math.max(0, Math.min(255, Math.round(128 + nx * bend * 127)));
+                        gVal = Math.max(0, Math.min(255, Math.round(128 + ny * bend * 127)));
+                    }
+
+                    const idx = (y * w + x) * 4;
+                    data[idx] = rVal;
+                    data[idx + 1] = gVal;
+                    data[idx + 2] = 128;
+                    data[idx + 3] = 255;
+                }
+            }
+
+            ctx.putImageData(img, 0, 0);
+            return canvas.toDataURL('image/png');
+        }
+
+        function initLiquidGlass() {
+            const nav = document.getElementById('main-liquid-nav');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navMapEl = document.getElementById('liquid-glass-nav-map');
+            const panelMapEl = document.getElementById('liquid-glass-panel-map');
+            if (!nav || !navMapEl) return;
+
+            // Enable GPU SVG backdrop refraction on Chromium browsers (Safari/Firefox use smooth blur+saturate fallback)
+            const supportsSvgBackdrop = !!window.chrome && CSS.supports('backdrop-filter', 'blur(1px)');
+
+            function updateMaps() {
+                if (!supportsSvgBackdrop) return;
+                const rect = nav.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0) {
+                    const navUri = buildRoundedLensDisplacementMap(rect.width, rect.height, rect.height / 2, 0.38);
+                    navMapEl.setAttribute('href', navUri);
+                    nav.classList.add('has-refraction');
+                }
+                if (panelMapEl) {
+                    const panelUri = buildRoundedLensDisplacementMap(360, 260, 24, 0.22);
+                    panelMapEl.setAttribute('href', panelUri);
+                    mobileMenu.classList.add('has-refraction');
+                }
+            }
+
+            updateMaps();
+
+            // Debounced resize so lens aspect ratio stays accurate without hurting FPS
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(updateMaps, 180);
+            }, { passive: true });
+
+            // rAF-throttled subtle specular highlight following cursor over navbar
+            let rafId = null;
+            nav.addEventListener('pointermove', (e) => {
+                if (rafId) return;
+                rafId = requestAnimationFrame(() => {
+                    const rect = nav.getBoundingClientRect();
+                    nav.style.setProperty('--glass-x', `${e.clientX - rect.left}px`);
+                    nav.style.setProperty('--glass-y', `${e.clientY - rect.top}px`);
+                    rafId = null;
+                });
+            }, { passive: true });
+        }
+
         // ==========================================
         // 1. REPOSITORY ASSETS & PRODUCT DATA
         // ==========================================
@@ -1391,6 +1661,7 @@
 
         // Initialize Page on Load
         window.addEventListener('DOMContentLoaded', () => {
+            initLiquidGlass();
             renderStrapSwatches();
             renderCharmsPicker();
             updateLiveCanvas();
